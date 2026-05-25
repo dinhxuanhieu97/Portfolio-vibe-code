@@ -63,11 +63,11 @@ async function startServer() {
         from: `"${name}" <${user}>`, // Use authenticating user to prevent SMTP sender rejection
         replyTo: email,
         to: receiver,
-        subject: `[Portfolio Contact] Tin nhắn mới từ ${name}`,
+        subject: `[Dinh Hieu - AI Engineer Portfolio] Tin nhắn mới từ ${name}`,
         text: `Chi tiết liên hệ:\nTên: ${name}\nEmail: ${email}\nSố điện thoại: ${phone || "Không cung cấp"}\n\nLời nhắn:\n${message}`,
         html: `
           <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; line-height: 1.6; max-width: 600px; border: 1px solid #e5e7eb; border-radius: 12px; background-color: #fafafa;">
-            <h2 style="color: #10b981; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; margin-top: 0;">Tin nhắn mới từ Portfolio</h2>
+            <h2 style="color: #10b981; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; margin-top: 0;">Tin nhắn mới từ Dinh Hieu Portfolio</h2>
             <p style="margin: 8px 0;"><strong>Họ tên:</strong> ${name}</p>
             <p style="margin: 8px 0;"><strong>Email:</strong> <a href="mailto:${email}" style="color: #10b981; text-decoration: none;">${email}</a></p>
             <p style="margin: 8px 0;"><strong>Số điện thoại:</strong> ${phone ? `<code style="background-color: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: monospace;">${phone}</code>` : "<em style='color: #9ca3af;'>Không cung cấp</em>"}</p>

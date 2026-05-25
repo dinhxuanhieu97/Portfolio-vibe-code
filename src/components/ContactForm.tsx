@@ -270,6 +270,7 @@ export default function ContactForm() {
         <input 
           name="name" 
           required 
+          autoComplete="name"
           placeholder="Nhập họ và tên của bạn"
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
         />
@@ -280,7 +281,8 @@ export default function ContactForm() {
           name="email" 
           type="email" 
           required 
-          placeholder="Nhập email của bạn (ví dụ: name@example.com)"
+          autoComplete="email"
+          placeholder="username@gmail.com"
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
         />
       </div>
@@ -291,9 +293,10 @@ export default function ContactForm() {
         <input 
           name="phone" 
           type="tel" 
+          autoComplete="tel"
           value={phone}
           onChange={handlePhoneChange}
-          placeholder="Nhập số điện thoại Việt Nam (ví dụ: 0912345678)"
+          placeholder="Nhập số điện thoại"
           className={`w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border outline-none transition-all placeholder:text-text-muted/30 ${
             phoneError ? "border-red-500/50 focus:border-red-500" : "border-white/10 focus:border-primary"
           }`} 
