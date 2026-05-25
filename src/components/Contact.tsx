@@ -1,14 +1,14 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Mail, Github, Linkedin, Phone } from "lucide-react";
+import { Github, Linkedin, Phone } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
+import ContactForm from "./ContactForm";
 
 export default function Contact() {
   const { contact } = portfolioData;
 
   const icons = {
     "Contact Me": Phone,
-    "Send an Email": Mail,
     "View GitHub": Github,
     "Connect on LinkedIn": Linkedin,
   };
@@ -24,52 +24,34 @@ export default function Contact() {
           {contact.mainText}
         </p>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
-          {contact.links.map((link, index) => {
-            const Icon = icons[link.name as keyof typeof icons];
-            
-            if (link.type === "primary") {
-              return (
-                <motion.a
-                  key={index}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  href={link.href}
-                  className="btn-primary w-full sm:w-auto"
-                >
-                  <Icon size={20} className="mr-2" /> {link.name}
-                </motion.a>
-              );
-            }
-            
-            if (link.type === "secondary") {
-              return (
-                <motion.a
-                  key={index}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  href={link.href}
-                  className="btn-secondary w-full sm:w-auto"
-                >
-                  <Icon size={20} className="mr-2" /> {link.name}
-                </motion.a>
-              );
-            }
-
-            return (
-              <motion.a
-                key={index}
-                whileHover={{ scale: 1.1, y: -2 }}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="w-14 h-14 rounded-full glass-panel border-white/10 flex items-center justify-center text-text-muted hover:text-primary hover:border-primary/30 transition-all shadow-xl"
-                title={link.name}
-              >
-                <Icon size={24} />
-              </motion.a>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
+          <ContactForm />
+          
+          <div className="flex flex-col justify-center gap-6">
+            <h3 className="text-2xl font-bold">Other ways to connect</h3>
+            <div className="flex flex-wrap gap-4">
+              {contact.links.map((link, index) => {
+                if (link.type === "primary" || link.type === "icon") {
+                  const Icon = icons[link.name as keyof typeof icons] || Phone;
+                  
+                  return (
+                    <motion.a
+                      key={index}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      href={link.href}
+                      className={link.type === "primary" ? "btn-primary w-full sm:w-auto" : "w-14 h-14 rounded-full glass-panel border-white/10 flex items-center justify-center text-text-muted hover:text-primary hover:border-primary/30 transition-all shadow-xl"}
+                      target={link.type === "icon" ? "_blank" : undefined}
+                      rel={link.type === "icon" ? "noreferrer" : undefined}
+                    >
+                      <Icon size={link.type === "primary" ? 20 : 24} className={link.type === "primary" ? "mr-2" : ""} /> {link.type === "primary" ? link.name : ""}
+                    </motion.a>
+                  );
+                }
+                return null;
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
