@@ -42,6 +42,30 @@ function createConfetti(): ConfettiPiece[] {
   }));
 }
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      stiffness: 110,
+      damping: 15,
+    },
+  },
+};
+
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -264,8 +288,15 @@ export default function ContactForm() {
   }
 
   return (
-    <form key={formKey} onSubmit={handleSubmit} className="p-8 rounded-2xl glass-panel border-white/10 text-left space-y-6">
-      <div>
+    <motion.form
+      key={formKey}
+      onSubmit={handleSubmit}
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="p-8 rounded-2xl glass-panel border-white/10 text-left space-y-6"
+    >
+      <motion.div variants={itemVariants}>
         <label className="block text-sm font-medium text-text-muted mb-2">Họ tên *</label>
         <input 
           name="name" 
@@ -274,8 +305,8 @@ export default function ContactForm() {
           placeholder="Nhập họ và tên của bạn"
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
         />
-      </div>
-      <div>
+      </motion.div>
+      <motion.div variants={itemVariants}>
         <label className="block text-sm font-medium text-text-muted mb-2">Địa chỉ Email *</label>
         <input 
           name="email" 
@@ -285,8 +316,8 @@ export default function ContactForm() {
           placeholder="username@gmail.com"
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
         />
-      </div>
-      <div>
+      </motion.div>
+      <motion.div variants={itemVariants}>
         <label className="block text-sm font-medium text-text-muted mb-2">
           Số điện thoại <span className="text-xs text-text-muted/50">(Không bắt buộc)</span>
         </label>
@@ -306,8 +337,8 @@ export default function ContactForm() {
             <AlertTriangle size={12} /> {phoneError}
           </p>
         )}
-      </div>
-      <div>
+      </motion.div>
+      <motion.div variants={itemVariants}>
         <label className="block text-sm font-medium text-text-muted mb-2">Lời nhắn *</label>
         <textarea 
           name="message" 
@@ -316,26 +347,28 @@ export default function ContactForm() {
           placeholder="Nhập nội dung lời nhắn..."
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
         />
-      </div>
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        disabled={status === "sending" || !!phoneError}
-        type="submit"
-        className="w-full py-4 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
-      >
-        {status === "sending" ? "Đang gửi..." : <>Gửi lời nhắn <Send size={18} /></>}
-      </motion.button>
+      </motion.div>
+      <motion.div variants={itemVariants}>
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          disabled={status === "sending" || !!phoneError}
+          type="submit"
+          className="w-full py-4 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          {status === "sending" ? "Đang gửi..." : <>Gửi lời nhắn <Send size={18} /></>}
+        </motion.button>
+      </motion.div>
       
       {status === "error" && (
-        <div className="p-4 bg-red-950/20 border border-red-500/20 rounded-lg text-red-400 text-sm flex gap-2 items-start">
+        <motion.div variants={itemVariants} className="p-4 bg-red-950/20 border border-red-500/20 rounded-lg text-red-400 text-sm flex gap-2 items-start">
           <AlertTriangle size={16} className="shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold mb-0.5">Lỗi gửi lời nhắn</p>
             <p className="opacity-90">{errorMessage}</p>
           </div>
-        </div>
+        </motion.div>
       )}
-    </form>
+    </motion.form>
   );
 }
