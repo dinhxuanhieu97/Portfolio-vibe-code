@@ -1,10 +1,57 @@
-import React from "react";
-import { motion } from "motion/react";
-import { Github, ExternalLink, Activity } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Github, 
+  ExternalLink, 
+  Activity, 
+  Globe, 
+  Smartphone, 
+  Link2, 
+  BookOpen, 
+  ChevronDown, 
+  AlertCircle, 
+  Wrench, 
+  CheckCircle2, 
+  TrendingUp 
+} from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 
 export default function Projects() {
   const { projects } = portfolioData;
+  const [activeTab, setActiveTab] = useState<"websites" | "mobile">("websites");
+  const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
+
+  const currentItems = activeTab === "websites" ? projects.websites : projects.mobileApps;
+
+  const toggleExpand = (title: string) => {
+    setExpandedProjects(prev => ({
+      ...prev,
+      [title]: !prev[title]
+    }));
+  };
+
+  const renderDescription = (desc: string) => {
+    if (desc.includes("\n") || desc.includes("•")) {
+      return (
+        <div className="space-y-3 mb-6 text-text-muted text-sm md:text-base leading-relaxed">
+          {desc.split("\n").filter(line => line.trim().length > 0).map((line, idx) => {
+            const cleanLine = line.replace(/^[•\s*-]+/, "").trim();
+            return (
+              <div key={idx} className="flex items-start gap-2.5">
+                <span className="text-primary mt-1.5 shrink-0 select-none text-[8px]">◆</span>
+                <span className="text-text-muted">{cleanLine}</span>
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+    return (
+      <p className="text-text-muted text-sm md:text-base mb-6 leading-relaxed">
+        {desc}
+      </p>
+    );
+  };
 
   return (
     <section id="projects" className="py-32 px-6 relative bg-bg overflow-hidden">
@@ -17,7 +64,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col items-center mb-24 text-center"
+          className="flex flex-col items-center mb-16 text-center"
         >
           <span className="section-label">{projects.label}</span>
           <h2 className="text-4xl md:text-6xl font-bold font-heading">{projects.title}</h2>
@@ -26,66 +73,405 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {projects.items.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative flex flex-col h-full glass-card rounded-3xl overflow-hidden shadow-2xl"
-            >
-              <div className="p-10 flex flex-col h-full">
-                <div className="flex justify-between items-start mb-6">
-                  <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors font-heading">
-                    {project.title}
-                  </h3>
-                  <div className="flex gap-3">
-                    <a href="https://github.com/dinhxuanhieu97" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-white/5 border border-white/5 hover:text-primary transition-colors">
-                      <Github size={20} />
-                    </a>
-                    <a href="#" className="p-2 rounded-lg bg-white/5 border border-white/5 hover:text-primary transition-colors">
-                      <ExternalLink size={20} />
-                    </a>
-                  </div>
+        {/* Tab Switcher */}
+        <div className="flex flex-wrap justify-center gap-3 mb-16">
+          <button 
+            onClick={() => setActiveTab("websites")}
+            className={`px-6 py-3 rounded-full font-bold font-heading text-sm transition-all duration-300 relative cursor-pointer border ${
+              activeTab === "websites" 
+                ? "text-primary border-primary/30" 
+                : "text-text-muted hover:text-white border-white/5 bg-white/5"
+            }`}
+          >
+            {activeTab === "websites" && (
+              <motion.div 
+                layoutId="activeTabOutline" 
+                className="absolute inset-0 bg-primary/10 rounded-full -z-10"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-2">
+              <Globe size={16} /> Website & Web App ({projects.websites.length})
+            </span>
+          </button>
+          <button 
+            onClick={() => setActiveTab("mobile")}
+            className={`px-6 py-3 rounded-full font-bold font-heading text-sm transition-all duration-300 relative cursor-pointer border ${
+              activeTab === "mobile" 
+                ? "text-primary border-primary/30" 
+                : "text-text-muted hover:text-white border-white/5 bg-white/5"
+            }`}
+          >
+            {activeTab === "mobile" && (
+              <motion.div 
+                layoutId="activeTabOutline" 
+                className="absolute inset-0 bg-primary/10 rounded-full -z-10"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-2">
+              <Smartphone size={16} /> Mobile App ({projects.mobileApps.length})
+            </span>
+          </button>
+        </div>
+
+        {/* Tab Content Wrapper */}
+        <div className="relative">
+          <AnimatePresence mode="wait">
+            {activeTab === "websites" ? (
+              <motion.div
+                key="websites-tab"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.4 }}
+              >
+                {/* Websites Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                  {projects.websites.map((project, index) => (
+                    <motion.div
+                      key={project.title}
+                      initial={{ opacity: 0, scale: 0.98, y: 15 }}
+                      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-50px" }}
+                      transition={{ duration: 0.5, delay: index * 0.05 }}
+                      className="group relative flex flex-col h-full glass-card rounded-3xl overflow-hidden shadow-2xl border border-white/5 hover:border-primary/20 transition-all duration-300"
+                    >
+                      {/* Background glow on hover */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/5 group-hover:to-primary/10 transition-all duration-500 -z-10"></div>
+                      
+                      {/* Interactive Project Visual Image */}
+                      {project.image && (
+                        <div className="relative w-full aspect-video overflow-hidden border-b border-white/5 bg-slate-950/40">
+                          <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-transparent z-10" />
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.3]"
+                          />
+                        </div>
+                      )}
+
+                      <div className="p-8 md:p-10 flex flex-col h-full">
+                        <div className="flex justify-between items-start mb-6">
+                          <div>
+                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-3 inline-block">
+                              {project.role}
+                            </span>
+                            <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors font-heading leading-tight">
+                              {project.title}
+                            </h3>
+                          </div>
+                          <div className="flex gap-3 shrink-0">
+                            <a 
+                              href="https://github.com/dinhxuanhieu97" 
+                              target="_blank" 
+                              rel="noreferrer" 
+                              className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                              title="View Source Code"
+                            >
+                              <Github size={18} />
+                            </a>
+                            {project.link && project.link !== "#" && (
+                              <a 
+                                href={project.link} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="View Live Demo"
+                              >
+                                <ExternalLink size={18} />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+
+                        <p className="text-primary font-mono text-xs uppercase tracking-widest mb-4 font-bold">
+                          {project.short}
+                        </p>
+
+                        {renderDescription(project.description)}
+
+                        {/* Rich Case Study Details */}
+                        {project.problem && (
+                          <div className="border-t border-white/5 pt-6 mb-6">
+                            <button
+                              onClick={() => toggleExpand(project.title)}
+                              className="flex items-center gap-2 text-xs font-bold font-heading text-primary hover:text-primary/80 transition-colors uppercase tracking-wider cursor-pointer"
+                            >
+                              <BookOpen size={14} />
+                              {expandedProjects[project.title] ? "Hide Case Study" : "View Case Study"}
+                              <motion.span
+                                animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
+                                transition={{ duration: 0.2 }}
+                              >
+                                <ChevronDown size={14} />
+                              </motion.span>
+                            </button>
+
+                            <AnimatePresence initial={false}>
+                              {expandedProjects[project.title] && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                                  animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                                  className="overflow-hidden text-left"
+                                >
+                                  <div className="space-y-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
+                                    <div>
+                                      <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
+                                        <AlertCircle size={12} /> The Challenge
+                                      </div>
+                                      <p className="text-text-muted">{project.problem}</p>
+                                    </div>
+                                    <div>
+                                      <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
+                                        <Wrench size={12} /> The Solution
+                                      </div>
+                                      <p className="text-text-muted">{project.solution}</p>
+                                    </div>
+                                    <div>
+                                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
+                                        <CheckCircle2 size={12} /> The Outcome
+                                      </div>
+                                      <p className="text-text-muted">{project.result}</p>
+                                    </div>
+                                    {project.metrics && (
+                                      <div className="p-3 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
+                                        <TrendingUp size={14} className="shrink-0 mt-0.5" />
+                                        <span>{project.metrics}</span>
+                                      </div>
+                                    )}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        )}
+
+                        <div className="mt-auto">
+                          <div className="flex flex-wrap gap-2 mb-6">
+                            {project.tags.map((tag, i) => (
+                              <span
+                                key={i}
+                                className="px-3 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/5">
+                            <Activity size={18} className="text-primary animate-pulse" />
+                            <span className="text-xs text-text-muted font-medium">
+                              Production ready & Scalable architecture
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
 
-                <p className="text-primary font-mono text-xs uppercase tracking-widest mb-4 font-bold">
-                  {project.short}
-                </p>
+                {/* Additional Websites List */}
+                {projects.otherWebsites && (
+                  <div className="mt-24 pt-16 border-t border-white/5">
+                    <div className="text-center mb-10">
+                      <h3 className="text-xl md:text-2xl font-bold font-heading mb-3">And Nearly 100 Other Completed Projects</h3>
+                      <p className="text-text-muted text-sm max-w-xl mx-auto">
+                        Successfully delivered customized commercial applications, portals, and integration platforms across multiple industries.
+                      </p>
+                    </div>
 
-                <p className="text-text-muted text-sm md:text-base mb-8 leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="mt-auto">
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {project.tags.map((tag, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                      {projects.otherWebsites.map((site, idx) => (
+                        <motion.a
+                          key={idx}
+                          href={site.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          whileHover={{ y: -4, scale: 1.02 }}
+                          className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/30 hover:bg-white/10 transition-all duration-300 text-left group"
+                        >
+                          <div className="truncate pr-2">
+                            <span className="text-xs font-mono text-primary font-bold block opacity-60">Website</span>
+                            <span className="text-sm font-bold text-text-muted group-hover:text-white transition-colors truncate block">
+                              {site.name}
+                            </span>
+                          </div>
+                          <Link2 size={14} className="text-text-muted group-hover:text-primary transition-colors shrink-0" />
+                        </motion.a>
+                      ))}
+                    </div>
                   </div>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="mobile-tab"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.4 }}
+              >
+                {/* Mobile Apps Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                  {projects.mobileApps.map((project, index) => (
+                    <motion.div
+                      key={project.title}
+                      initial={{ opacity: 0, scale: 0.98, y: 15 }}
+                      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-50px" }}
+                      transition={{ duration: 0.5, delay: index * 0.05 }}
+                      className="group relative flex flex-col h-full glass-card rounded-3xl overflow-hidden shadow-2xl border border-white/5 hover:border-primary/20 transition-all duration-300"
+                    >
+                      {/* Background glow on hover */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/5 group-hover:to-primary/10 transition-all duration-500 -z-10"></div>
+                      
+                      {/* Interactive Project Visual Image */}
+                      {project.image && (
+                        <div className="relative w-full aspect-video overflow-hidden border-b border-white/5 bg-slate-950/40">
+                          <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-transparent z-10" />
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.3]"
+                          />
+                        </div>
+                      )}
 
-                  <div className="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/5">
-                    <Activity size={18} className="text-primary" />
-                    <span className="text-xs text-text-muted font-medium">
-                      Production ready & Scalable architecture
-                    </span>
-                  </div>
+                      <div className="p-8 md:p-10 flex flex-col h-full">
+                        <div className="flex justify-between items-start mb-6">
+                          <div>
+                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-3 inline-block">
+                              {project.role}
+                            </span>
+                            <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors font-heading leading-tight">
+                              {project.title}
+                            </h3>
+                          </div>
+                          <div className="flex gap-3 shrink-0">
+                            <a 
+                              href="https://github.com/dinhxuanhieu97" 
+                              target="_blank" 
+                              rel="noreferrer" 
+                              className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                              title="View Source Code"
+                            >
+                              <Github size={18} />
+                            </a>
+                            {project.link && project.link !== "#" && (
+                              <a 
+                                href={project.link} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="View Live Demo"
+                              >
+                                <ExternalLink size={18} />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+
+                        <p className="text-primary font-mono text-xs uppercase tracking-widest mb-4 font-bold">
+                          {project.short}
+                        </p>
+
+                        {renderDescription(project.description)}
+
+                        {/* Rich Case Study Details */}
+                        {project.problem && (
+                          <div className="border-t border-white/5 pt-6 mb-6">
+                            <button
+                              onClick={() => toggleExpand(project.title)}
+                              className="flex items-center gap-2 text-xs font-bold font-heading text-primary hover:text-primary/80 transition-colors uppercase tracking-wider cursor-pointer"
+                            >
+                              <BookOpen size={14} />
+                              {expandedProjects[project.title] ? "Hide Case Study" : "View Case Study"}
+                              <motion.span
+                                animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
+                                transition={{ duration: 0.2 }}
+                              >
+                                <ChevronDown size={14} />
+                              </motion.span>
+                            </button>
+
+                            <AnimatePresence initial={false}>
+                              {expandedProjects[project.title] && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                                  animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                                  className="overflow-hidden text-left"
+                                >
+                                  <div className="space-y-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
+                                    <div>
+                                      <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
+                                        <AlertCircle size={12} /> The Challenge
+                                      </div>
+                                      <p className="text-text-muted">{project.problem}</p>
+                                    </div>
+                                    <div>
+                                      <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
+                                        <Wrench size={12} /> The Solution
+                                      </div>
+                                      <p className="text-text-muted">{project.solution}</p>
+                                    </div>
+                                    <div>
+                                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
+                                        <CheckCircle2 size={12} /> The Outcome
+                                      </div>
+                                      <p className="text-text-muted">{project.result}</p>
+                                    </div>
+                                    {project.metrics && (
+                                      <div className="p-3 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
+                                        <TrendingUp size={14} className="shrink-0 mt-0.5" />
+                                        <span>{project.metrics}</span>
+                                      </div>
+                                    )}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        )}
+
+                        <div className="mt-auto">
+                          <div className="flex flex-wrap gap-2 mb-6">
+                            {project.tags.map((tag, i) => (
+                              <span
+                                key={i}
+                                className="px-3 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/5">
+                            <Activity size={18} className="text-primary animate-pulse" />
+                            <span className="text-xs text-text-muted font-medium">
+                              Production ready & Scalable architecture
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <div className="mt-20 text-center">
-          <a href="https://github.com/dinhxuanhieu97" target="_blank" rel="noreferrer" className="btn-secondary inline-flex">
-            {projects.button}
+          <a href="#contact" className="btn-secondary inline-flex items-center gap-2 cursor-pointer">
+            {projects.button} <ChevronDown size={16} className="animate-bounce" />
           </a>
         </div>
       </div>

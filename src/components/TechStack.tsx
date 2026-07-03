@@ -1,10 +1,33 @@
 import React from "react";
 import { motion } from "motion/react";
 import { portfolioData } from "../data/portfolio";
-import { Cpu } from "lucide-react";
+import { 
+  Cpu, 
+  Sparkles, 
+  Code2, 
+  ShoppingBag, 
+  Database, 
+  Cloud, 
+  Wrench, 
+  Layers, 
+  Users 
+} from "lucide-react";
 
 export default function TechStack() {
   const { techStack } = portfolioData;
+
+  const getCategoryIcon = (name: string) => {
+    const norm = name.toLowerCase();
+    if (norm.includes("ai") || norm.includes("artificial")) return <Sparkles size={24} />;
+    if (norm.includes("language") || norm.includes("framework")) return <Code2 size={24} />;
+    if (norm.includes("cms") || norm.includes("commerce") || norm.includes("shop")) return <ShoppingBag size={24} />;
+    if (norm.includes("database") || norm.includes("api")) return <Database size={24} />;
+    if (norm.includes("cloud") || norm.includes("devops")) return <Cloud size={24} />;
+    if (norm.includes("tool") || norm.includes("bundle")) return <Wrench size={24} />;
+    if (norm.includes("competency") || norm.includes("core")) return <Layers size={24} />;
+    if (norm.includes("soft") || norm.includes("skill")) return <Users size={24} />;
+    return <Cpu size={24} />;
+  };
 
   return (
     <section id="tech-stack" className="py-24 px-6 relative overflow-hidden">
@@ -16,23 +39,23 @@ export default function TechStack() {
           <h2 className="text-4xl md:text-5xl font-bold font-heading">{techStack.title}</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {techStack.categories.map((cat, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="glass-panel p-8 hover:bg-white/5 transition-colors group"
+              transition={{ delay: index * 0.05 }}
+              className="glass-panel p-8 hover:bg-white/5 transition-colors group relative flex flex-col h-full rounded-2xl border border-white/5"
             >
               <div className="flex items-center gap-4 mb-6">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:scale-110 transition-transform">
-                  <Cpu size={24} />
+                  {getCategoryIcon(cat.name)}
                 </div>
                 <h3 className="text-lg font-bold font-heading">{cat.name}</h3>
               </div>
-              <p className="text-text-muted leading-relaxed font-medium">
+              <p className="text-text-muted leading-relaxed font-medium text-sm">
                 {cat.tools}
               </p>
             </motion.div>
