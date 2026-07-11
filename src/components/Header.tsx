@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Sun, Moon, Github, Linkedin, Mail } from "lucide-react";
+import { Menu, X, Sun, Moon, Github, Linkedin, Mail, Send, MessagesSquare } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 
 export default function Header() {
@@ -40,7 +40,7 @@ export default function Header() {
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className={`fixed left-0 right-0 z-50 transition-all duration-300 flex justify-center ${
+      className={`fixed left-0 right-0 z-[100] transition-all duration-300 flex justify-center ${
         isScrolled ? "top-4" : "top-0"
       }`}
     >
@@ -75,7 +75,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-2 lg:gap-5 text-text-muted md:pl-3 md:ml-2 lg:pl-0 lg:ml-0 md:border-l md:border-white/10 lg:border-0">
           <button
             onClick={toggleTheme}
-            className="hover:text-primary transition-all p-1.5 md:p-1 lg:p-2 rounded-full hover:bg-white/5"
+            className="hover:text-primary transition-all p-1.5 lg:p-2 rounded-full hover:bg-white/5"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -107,20 +107,24 @@ export default function Header() {
 
         {/* Mobile Menu Toggle */}
         <div className="md:hidden flex items-center gap-2 z-[60]">
-          <button
-            onClick={toggleTheme}
-            className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button
-            className="relative text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {!isMobileMenuOpen && (
+            <>
+              <button
+                onClick={toggleTheme}
+                className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
+                aria-label="Toggle theme"
+              >
+                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
+              <button
+                className="relative text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
+                onClick={() => setIsMobileMenuOpen(true)}
+                aria-label="Toggle menu"
+              >
+                <Menu size={24} />
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -135,7 +139,7 @@ export default function Header() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[110] md:hidden"
             />
             
             {/* Menu Panel */}
@@ -144,9 +148,36 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 w-[70%] bg-surface border-l border-white/5 shadow-2xl z-50 md:hidden flex flex-col pt-24"
+              className="fixed top-0 right-0 bottom-0 w-[80%] max-w-[340px] bg-surface/95 backdrop-blur-md border-l border-white/5 shadow-2xl z-[120] md:hidden flex flex-col pt-6"
             >
-              <div className="flex flex-col px-8 py-4 gap-6 h-full">
+              {/* Header inside Menu Drawer */}
+              <div className="flex items-center justify-between px-6 pb-6 border-b border-white/5 mb-4">
+                <a
+                  href="#home"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-lg font-bold tracking-tighter gradient-text hover:opacity-80 transition-opacity whitespace-nowrap"
+                >
+                  Dinh Hieu<span className="text-primary">.</span>
+                </a>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={toggleTheme}
+                    className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
+                    aria-label="Toggle theme"
+                  >
+                    {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+                  </button>
+                  <button
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
+                    aria-label="Close menu"
+                  >
+                    <X size={24} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col px-8 py-4 gap-6 h-full overflow-y-auto">
                 <nav className="flex flex-col gap-6 text-sm font-mono text-text-muted">
                   {portfolioData.navbar.map((link, index) => (
                     <motion.a
@@ -171,13 +202,19 @@ export default function Header() {
                   transition={{ delay: 0.5 }}
                   className="flex flex-wrap gap-6 text-text-muted mt-auto pb-8"
                 >
-                  <a href="https://github.com/dinhxuanhieu97" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
+                  <a href="https://github.com/dinhxuanhieu97" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="GitHub">
                     <Github size={24} />
                   </a>
-                  <a href="https://www.linkedin.com/in/hieu-xuan-4b9a26144/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
+                  <a href="https://www.linkedin.com/in/hieu-xuan-4b9a26144/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="LinkedIn">
                     <Linkedin size={24} />
                   </a>
-                  <a href="mailto:dxhieu97@gmail.com" className="hover:text-primary transition-colors">
+                  <a href="https://zalo.me/0345995727" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="Chat on Zalo">
+                    <Send size={24} />
+                  </a>
+                  <a href="https://wa.me/84345995727" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="Chat on WhatsApp">
+                    <MessagesSquare size={24} />
+                  </a>
+                  <a href="mailto:dxhieu97@gmail.com" className="hover:text-primary transition-colors" title="Email">
                     <Mail size={24} />
                   </a>
                 </motion.div>
