@@ -1,55 +1,185 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Github, Linkedin, Phone } from "lucide-react";
+import { Github, Linkedin, Phone, Mail, Send, MessagesSquare, ArrowRight, ExternalLink } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 import ContactForm from "./ContactForm";
 
 export default function Contact() {
   const { contact } = portfolioData;
 
-  const icons = {
-    "Contact Me": Phone,
-    "View GitHub": Github,
-    "Connect on LinkedIn": Linkedin,
+  const linkMapping = {
+    "Contact Me": {
+      icon: Phone,
+      title: "Call Direct",
+      desc: "0345 995 727",
+      colorClass: "hover:text-primary hover:border-primary/40 hover:shadow-primary/5",
+      iconBg: "bg-primary/10 text-primary border border-primary/20",
+      actionText: "Call now"
+    },
+    "Send an Email": {
+      icon: Mail,
+      title: "Send Email",
+      desc: "dxhieu97@gmail.com",
+      colorClass: "hover:text-rose-400 hover:border-rose-500/40 hover:shadow-rose-500/5",
+      iconBg: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
+      actionText: "Email me"
+    },
+    "Chat on Zalo": {
+      icon: Send,
+      title: "Zalo Chat",
+      desc: "0345 995 727",
+      colorClass: "hover:text-blue-400 hover:border-blue-500/40 hover:shadow-blue-500/5",
+      iconBg: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
+      actionText: "Open Zalo"
+    },
+    "Chat on WhatsApp": {
+      icon: MessagesSquare,
+      title: "WhatsApp",
+      desc: "+84 345 995 727",
+      colorClass: "hover:text-emerald-400 hover:border-emerald-500/40 hover:shadow-emerald-500/5",
+      iconBg: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+      actionText: "Message"
+    },
+    "View GitHub": {
+      icon: Github,
+      title: "GitHub Profile",
+      desc: "dinhxuanhieu97",
+      colorClass: "hover:text-white hover:border-white/40 hover:shadow-white/5",
+      iconBg: "bg-white/10 text-white border border-white/20",
+      actionText: "View works"
+    },
+    "Connect on LinkedIn": {
+      icon: Linkedin,
+      title: "LinkedIn",
+      desc: "Hieu Xuan",
+      colorClass: "hover:text-sky-400 hover:border-sky-500/40 hover:shadow-sky-500/5",
+      iconBg: "bg-sky-500/10 text-sky-400 border border-sky-500/20",
+      actionText: "Connect"
+    }
   };
+
+  const directLinks = contact.links.filter(
+    (l) => l.name === "Contact Me" || l.name === "Send an Email"
+  );
+  
+  const socialLinks = contact.links.filter(
+    (l) => l.name !== "Contact Me" && l.name !== "Send an Email"
+  );
 
   return (
     <section id="contact" className="py-24 px-6 relative bg-surface/10 overflow-hidden">
+      {/* Decorative top border line */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
       
-      <div className="max-w-4xl mx-auto text-center">
-        <span className="section-label">{contact.label}</span>
-        <h2 className="text-4xl md:text-6xl font-bold mb-8 font-heading">{contact.title}</h2>
-        <p className="text-xl text-text-muted mb-12 max-w-2xl mx-auto leading-relaxed">
-          {contact.mainText}
-        </p>
+      {/* Ambient background glows */}
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
-          <ContactForm />
-          
-          <div className="flex flex-col justify-center gap-6">
-            <h3 className="text-2xl font-bold">Other ways to connect</h3>
-            <div className="flex flex-wrap gap-4">
-              {contact.links.map((link, index) => {
-                if (link.type === "primary" || link.type === "icon") {
-                  const Icon = icons[link.name as keyof typeof icons] || Phone;
-                  
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="text-center mb-16">
+          <span className="section-label">{contact.label}</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading tracking-tight">
+            {contact.title}
+          </h2>
+          <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
+            {contact.mainText}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column: Form */}
+          <div className="lg:col-span-7 glass-panel border border-white/10 p-6 md:p-8 rounded-3xl shadow-2xl bg-surface/20 relative overflow-hidden">
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
+            <div className="relative z-10">
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Send a Message</h3>
+              <p className="text-sm text-text-muted mb-6">
+                Fill out the form below and I will get back to you within 24 hours.
+              </p>
+              <ContactForm />
+            </div>
+          </div>
+
+          {/* Right Column: Other channels */}
+          <div className="lg:col-span-5 flex flex-col gap-8">
+            {/* Direct Contact Cards */}
+            <div className="flex flex-col gap-4">
+              <h3 className="text-xs font-mono text-text-muted/60 uppercase tracking-widest font-semibold px-1">
+                Direct Channels
+              </h3>
+              <div className="flex flex-col gap-4">
+                {directLinks.map((link, index) => {
+                  const config = linkMapping[link.name as keyof typeof linkMapping];
+                  if (!config) return null;
+                  const Icon = config.icon;
                   return (
                     <motion.a
                       key={index}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
                       href={link.href}
-                      className={link.type === "primary" ? "btn-primary w-full sm:w-auto" : "w-14 h-14 rounded-full glass-panel border-white/10 flex items-center justify-center text-text-muted hover:text-primary hover:border-primary/30 transition-all shadow-xl"}
-                      target={link.type === "icon" ? "_blank" : undefined}
-                      rel={link.type === "icon" ? "noreferrer" : undefined}
+                      target={link.name === "Send an Email" ? undefined : "_blank"}
+                      rel={link.name === "Send an Email" ? undefined : "noreferrer"}
+                      whileHover={{ y: -3, scale: 1.01 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                      className={`group flex items-center gap-4 p-4 rounded-2xl glass-panel border border-white/5 hover:bg-white/[0.01] transition-all shadow-md ${config.colorClass}`}
                     >
-                      <Icon size={link.type === "primary" ? 20 : 24} className={link.type === "primary" ? "mr-2" : ""} /> {link.type === "primary" ? link.name : ""}
+                      <div className={`p-3 rounded-xl transition-all group-hover:scale-110 ${config.iconBg}`}>
+                        <Icon size={20} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-0.5">
+                          {config.title}
+                        </div>
+                        <div className="text-base font-semibold truncate text-text-primary">
+                          {config.desc}
+                        </div>
+                      </div>
+                      <div className="text-xs font-mono text-text-muted group-hover:text-text-primary transition-colors flex items-center gap-1">
+                        {config.actionText}
+                        <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
+                      </div>
                     </motion.a>
                   );
-                }
-                return null;
-              })}
+                })}
+              </div>
+            </div>
+
+            {/* Social & Messaging Grid */}
+            <div className="flex flex-col gap-4">
+              <h3 className="text-xs font-mono text-text-muted/60 uppercase tracking-widest font-semibold px-1">
+                Instant Messaging & Socials
+              </h3>
+              <div className="grid grid-cols-2 gap-4">
+                {socialLinks.map((link, index) => {
+                  const config = linkMapping[link.name as keyof typeof linkMapping];
+                  if (!config) return null;
+                  const Icon = config.icon;
+                  return (
+                    <motion.a
+                      key={index}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                      className={`group flex flex-col justify-between p-4 rounded-2xl glass-panel border border-white/5 hover:bg-white/[0.01] transition-all shadow-md min-h-[116px] ${config.colorClass}`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className={`p-2.5 rounded-xl transition-all group-hover:scale-110 ${config.iconBg}`}>
+                          <Icon size={18} />
+                        </div>
+                        <ExternalLink size={12} className="text-text-muted/30 group-hover:text-text-primary transition-colors" />
+                      </div>
+                      <div className="mt-3">
+                        <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-0.5">
+                          {config.title}
+                        </div>
+                        <div className="text-sm font-semibold truncate text-text-primary">
+                          {config.desc}
+                        </div>
+                      </div>
+                    </motion.a>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

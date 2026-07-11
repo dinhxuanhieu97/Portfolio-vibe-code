@@ -70,13 +70,14 @@ export default function Hero() {
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 blur-[150px] rounded-full -z-10 animate-pulse"></div>
       <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-accent/5 blur-[150px] rounded-full -z-10 animate-pulse delay-1000"></div>
 
-      <div className="max-w-7xl mx-auto px-6 text-center lg:text-left flex-1 flex flex-col justify-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-4xl mx-auto lg:mx-0"
-        >
+      <div className="px-6 w-full flex-1 flex flex-col justify-center">
+        <div className="max-w-7xl w-full mx-auto text-center lg:text-left">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="w-full mx-auto lg:mx-0"
+          >
           <motion.div
             variants={itemVariants}
             className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-panel border-white/10 mb-8"
@@ -141,6 +142,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
       </div>
+    </div>
 
       <div className="mt-12">
         <TrustStrip />

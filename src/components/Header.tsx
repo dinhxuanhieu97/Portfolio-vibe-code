@@ -47,19 +47,19 @@ export default function Header() {
       <div
         className={`flex items-center justify-between transition-all duration-300 ${
           isScrolled
-            ? "glass-panel rounded-full px-6 py-3 border border-white/10 shadow-lg w-[90%] max-w-5xl"
-            : "w-full max-w-7xl px-6 h-20 bg-transparent"
+            ? "glass-panel rounded-full px-6 md:px-6 lg:px-10 py-3 md:py-4 border border-white/10 shadow-lg w-[90%] max-w-5xl"
+            : "w-full max-w-7xl px-6 md:px-6 lg:px-12 h-20 bg-transparent"
         }`}
       >
         <a
           href="#home"
-          className="text-xl font-bold tracking-tighter z-50 gradient-text hover:opacity-80 transition-opacity"
+          className="text-lg md:text-sm lg:text-xl font-bold tracking-tighter z-50 gradient-text hover:opacity-80 transition-opacity whitespace-nowrap md:pr-4 lg:pr-0"
         >
           Dinh Hieu<span className="text-primary">.</span>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-mono text-text-muted">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-8 text-xs lg:text-sm font-mono text-text-muted">
           {portfolioData.navbar.map((link) => (
             <a
               key={link.name}
@@ -72,20 +72,20 @@ export default function Header() {
         </nav>
 
         {/* Desktop Social & Theme */}
-        <div className="hidden md:flex items-center gap-4 text-text-muted">
+        <div className="hidden md:flex items-center gap-2 lg:gap-5 text-text-muted md:pl-3 md:ml-2 lg:pl-0 lg:ml-0 md:border-l md:border-white/10 lg:border-0">
           <button
             onClick={toggleTheme}
-            className="hover:text-primary transition-colors mr-2"
+            className="hover:text-primary transition-all p-1.5 md:p-1 lg:p-2 rounded-full hover:bg-white/5"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <div className="w-[1px] h-4 bg-white/10 mx-1" />
+          <div className="w-[1px] h-4 bg-white/10 mx-1 hidden lg:block" />
           <a
             href="https://github.com/dinhxuanhieu97"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-primary transition-colors"
+            className="hover:text-primary transition-colors hidden lg:block"
           >
             <Github size={18} />
           </a>
@@ -93,29 +93,29 @@ export default function Header() {
             href="https://www.linkedin.com/in/hieu-xuan-4b9a26144/"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-primary transition-colors"
+            className="hover:text-primary transition-colors hidden lg:block"
           >
             <Linkedin size={18} />
           </a>
           <a
             href="mailto:dxhieu97@gmail.com"
-            className="hover:text-primary transition-colors"
+            className="hover:text-primary transition-colors hidden lg:block"
           >
             <Mail size={18} />
           </a>
         </div>
 
         {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center gap-4 z-[60]">
+        <div className="md:hidden flex items-center gap-2 z-[60]">
           <button
             onClick={toggleTheme}
-            className="text-text-muted hover:text-primary transition-colors"
+            className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <button
-            className="relative text-text-muted hover:text-primary transition-colors"
+            className="relative text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
