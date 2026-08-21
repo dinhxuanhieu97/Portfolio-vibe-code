@@ -251,7 +251,7 @@ export default function Projects() {
                           </div>
                         )}
 
-                        <div className="mt-auto">
+                        <div>
                           <div className="flex flex-wrap gap-2 mb-6">
                             {project.tags.map((tag, i) => (
                               <span
@@ -441,7 +441,7 @@ export default function Projects() {
                           </div>
                         )}
 
-                        <div className="mt-auto">
+                        <div>
                           <div className="flex flex-wrap gap-2 mb-6">
                             {project.tags.map((tag, i) => (
                               <span

@@ -90,18 +90,19 @@ export const portfolioData = {
         metrics: "Reduced system translation latency by 45% while raising semantic accuracy."
       },
       {
-        title: "AI-TRADING – BTCUSDT Signal & Forecasting System",
-        short: "Machine-learning-based BTCUSDT analysis system for signal modeling and forecast visualization.",
-        description: "A structured AI trading project focused on short-term Bitcoin market prediction, hot-zone detection, and decision support using machine learning models.",
-        tags: ["Python", "LightGBM", "React", "Data Engineering"],
-        image: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=800&q=80",
-        link: "https://github.com/dinhxuanhieu97",
-        role: "AI Developer",
-        problem: "High market noise and volatile indicators causing false breakout signals.",
-        solution: "Engineered robust rolling statistical features and trained a customized gradient boosting classifier (LightGBM) to detect high-probability signal zones.",
-        result: "Consistent, low-drawdown daily forecast intervals with dynamic visual hot-zones.",
-        metrics: "Achieved 62.4% prediction accuracy on historical test datasets."
+        title: "TalkBuddy - Tiếng Anh dành cho người đi nước ngoài",
+        short: "Interactive situational English learning platform tailored for expats, overseas workers, and travelers.",
+        description: "A specialized English learning and communication platform built for Vietnamese individuals living, working, or traveling abroad. Features real-world situational dialogues (immigration, customs, workplace, daily life), interactive voice-guided practice with AI speech synthesis (GCP Chirp3-HD), and practical vocabulary modules.",
+        tags: ["React", "TypeScript", "C# ASP.NET Core", "GCP TTS", "PostgreSQL", "Tailwind CSS", "REST API"],
+        image: "/talkbuddy-thumb-web.png",
+        link: "https://github.com/dinhxuanhieu97/TalkBuddy",
+        role: "Full-stack Developer",
+        problem: "Vietnamese overseas workers and travelers often face acute language barriers during critical real-world interactions such as customs clearance, banking, and emergency situations.",
+        solution: "Built curated scenario-based dialogue practice, interactive speech playback with low-latency TTS streaming, and structured bilingual phrasebooks.",
+        result: "Engaging and practical language learning experience empowering users with high-confidence situational conversational English.",
+        metrics: "Sub-500ms audio response latency and comprehensive scenario coverage across 100+ everyday dialogues."
       },
+
       {
         title: "GameLaDe",
         short: "High-traffic community gaming and news portal built on customized CMS core.",
