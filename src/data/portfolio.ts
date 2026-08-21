@@ -64,11 +64,24 @@ export const portfolioData = {
     intro: "Here are a few projects that reflect my experience in building product-focused web applications, AI-powered systems, and responsive digital experiences.",
     websites: [
       {
+        title: "Nhà đất Việt",
+        short: "Real estate listing & property discovery platform with advanced search and listing management.",
+        description: "A comprehensive full-stack real estate web application designed for browsing, searching, and managing residential and commercial property listings across Vietnam. Features faceted location/price filters, media showcases, agent contact workflows, and responsive listing management.",
+        tags: ["React", "TypeScript", "Tailwind CSS", "Node.js", "MySQL", "REST API"],
+        image: "/thubnail-nha-dat-viet.png",
+        link: "https://github.com/dinhxuanhieu97/NhaDatViet",
+        role: "Full-stack Developer",
+        problem: "Property seekers and agents struggle with fragmented listing portals, slow multi-criteria filters, and complex posting workflows.",
+        solution: "Engineered a high-performance real estate platform featuring faceted regional search, interactive property galleries, responsive listing creation, and direct contact options.",
+        result: "Clean, responsive real estate portal delivering fast property discovery and streamlined listing management.",
+        metrics: "Optimized database indexing and caching for sub-second property filtering response times."
+      },
+      {
         title: "WayJet – AI Multilingual Assistant Platform",
         short: "AI-powered multilingual platform for communication, translation, and smart digital assistance.",
         description: "A product-focused platform designed to help users communicate across languages and cultures through AI-powered chat, translation, and smart assistance.",
         tags: ["React", "TypeScript", "Tailwind CSS", "Gemini API"],
-        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+        image: "/wayjetai-thumb.png",
         link: "https://github.com/dinhxuanhieu97",
         role: "Full-stack Developer",
         problem: "Complex latency and translation inaccuracies in synchronous real-time multilingual chats.",
@@ -153,19 +166,6 @@ export const portfolioData = {
         solution: "Built clean semantic responsive templates with customized WordPress back-end custom post fields for reviews.",
         result: "Unified and lightweight publishing suite with instant mobile screen compatibility.",
         metrics: "Significantly decreased time-to-publish for editorial staff."
-      },
-      {
-        title: "Forecast Band Demo for BTCUSDT",
-        short: "Interactive web visualization for Bitcoin probabilistic forecasts.",
-        description: "An interactive web demo built to visualize probabilistic Bitcoin forecasts using custom-styled prediction bands and live candlestick overrides.",
-        tags: ["React", "TypeScript", "Recharts", "Tailwind CSS"],
-        image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80",
-        link: "https://github.com/dinhxuanhieu97",
-        role: "Frontend Developer",
-        problem: "Visualizing standard single-line projections neglects probability distribution ranges.",
-        solution: "Built a fully dynamic SVG overlay charting application utilizing Recharts' custom layered area bands.",
-        result: "Stunning chart interface rendering confidence bounds and forecast zones simultaneously.",
-        metrics: "Renders 120+ custom data nodes with seamless hover tooltip coordinates."
       }
     ],
     mobileApps: [

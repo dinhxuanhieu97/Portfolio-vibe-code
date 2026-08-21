@@ -165,7 +165,7 @@ export default function Projects() {
                           </div>
                           <div className="flex gap-3 shrink-0">
                             <a 
-                              href="https://github.com/dinhxuanhieu97" 
+                              href={project.link?.startsWith("https://github.com") ? project.link : "https://github.com/dinhxuanhieu97"} 
                               target="_blank" 
                               rel="noreferrer" 
                               className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
@@ -173,7 +173,7 @@ export default function Projects() {
                             >
                               <Github size={18} />
                             </a>
-                            {project.link && project.link !== "#" && (
+                            {project.link && project.link !== "#" && !project.link.startsWith("https://github.com") && (
                               <a 
                                 href={project.link} 
                                 target="_blank" 
@@ -355,7 +355,7 @@ export default function Projects() {
                           </div>
                           <div className="flex gap-3 shrink-0">
                             <a 
-                              href="https://github.com/dinhxuanhieu97" 
+                              href={project.link?.startsWith("https://github.com") ? project.link : "https://github.com/dinhxuanhieu97"} 
                               target="_blank" 
                               rel="noreferrer" 
                               className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
@@ -363,7 +363,7 @@ export default function Projects() {
                             >
                               <Github size={18} />
                             </a>
-                            {project.link && project.link !== "#" && (
+                            {project.link && project.link !== "#" && !project.link.startsWith("https://github.com") && (
                               <a 
                                 href={project.link} 
                                 target="_blank" 
