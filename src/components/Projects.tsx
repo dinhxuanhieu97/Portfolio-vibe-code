@@ -54,7 +54,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-32 px-6 relative bg-bg overflow-hidden">
+    <section id="projects" className="py-14 md:py-20 lg:py-28 px-6 relative bg-bg overflow-hidden">
       {/* Background patterns */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
       
@@ -64,17 +64,17 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col items-center mb-16 text-center"
+          className="flex flex-col items-center mb-10 md:mb-14 text-center"
         >
           <span className="section-label">{projects.label}</span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading">{projects.title}</h2>
-          <p className="text-text-muted mt-6 max-w-2xl text-lg">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold font-heading">{projects.title}</h2>
+          <p className="text-text-muted mt-4 md:mt-6 max-w-2xl text-base md:text-lg">
             {projects.intro}
           </p>
         </motion.div>
 
         {/* Tab Switcher */}
-        <div className="flex flex-wrap justify-center gap-3 mb-16">
+        <div className="flex flex-wrap justify-center gap-3 mb-10 md:mb-16">
           <button 
             onClick={() => setActiveTab("websites")}
             className={`px-6 py-3 rounded-full font-bold font-heading text-sm transition-all duration-300 relative cursor-pointer border ${
@@ -127,7 +127,7 @@ export default function Projects() {
                 transition={{ duration: 0.4 }}
               >
                 {/* Websites Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
                   {projects.websites.map((project, index) => (
                     <motion.div
                       key={project.title}
@@ -142,28 +142,29 @@ export default function Projects() {
                       
                       {/* Interactive Project Visual Image */}
                       {project.image && (
-                        <div className="relative w-full aspect-video overflow-hidden border-b border-white/5 bg-slate-950/40">
+                        <div className="relative w-full aspect-[16/10] overflow-hidden border-b border-white/5 bg-slate-950/40 shrink-0">
                           <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-transparent z-10" />
                           <img
                             src={project.image}
                             alt={project.title}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.3]"
+                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.25]"
                           />
                         </div>
                       )}
 
-                      <div className="p-8 md:p-10 flex flex-col h-full">
-                        <div className="flex justify-between items-start mb-6">
+                      <div className="p-7 md:p-8 flex flex-col flex-1">
+                        {/* Header & Meta */}
+                        <div className="flex justify-between items-start gap-4 mb-4">
                           <div>
-                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-3 inline-block">
+                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
                               {project.role}
                             </span>
-                            <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors font-heading leading-tight">
+                            <h3 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug">
                               {project.title}
                             </h3>
                           </div>
-                          <div className="flex gap-3 shrink-0">
+                          <div className="flex gap-2.5 shrink-0 pt-1">
                             <a 
                               href={project.link?.startsWith("https://github.com") ? project.link : "https://github.com/dinhxuanhieu97"} 
                               target="_blank" 
@@ -171,7 +172,7 @@ export default function Projects() {
                               className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
                               title="View Source Code"
                             >
-                              <Github size={18} />
+                              <Github size={17} />
                             </a>
                             {project.link && project.link !== "#" && !project.link.startsWith("https://github.com") && (
                               <a 
@@ -181,13 +182,13 @@ export default function Projects() {
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
                                 title="View Live Demo"
                               >
-                                <ExternalLink size={18} />
+                                <ExternalLink size={17} />
                               </a>
                             )}
                           </div>
                         </div>
 
-                        <p className="text-primary font-mono text-xs uppercase tracking-widest mb-4 font-bold">
+                        <p className="text-primary font-mono text-xs uppercase tracking-wider mb-3 font-bold">
                           {project.short}
                         </p>
 
@@ -195,7 +196,7 @@ export default function Projects() {
 
                         {/* Rich Case Study Details */}
                         {project.problem && (
-                          <div className="border-t border-white/5 pt-6 mb-6">
+                          <div className="border-t border-white/5 pt-4 mb-4">
                             <button
                               onClick={() => toggleExpand(project.title)}
                               className="flex items-center gap-2 text-xs font-bold font-heading text-primary hover:text-primary/80 transition-colors uppercase tracking-wider cursor-pointer"
@@ -214,12 +215,12 @@ export default function Projects() {
                               {expandedProjects[project.title] && (
                                 <motion.div
                                   initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                  animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                                  animate={{ height: "auto", opacity: 1, marginTop: 14 }}
                                   exit={{ height: 0, opacity: 0, marginTop: 0 }}
                                   transition={{ duration: 0.3, ease: "easeInOut" }}
                                   className="overflow-hidden text-left"
                                 >
-                                  <div className="space-y-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
+                                  <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
                                     <div>
                                       <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
                                         <AlertCircle size={12} /> The Challenge
@@ -239,8 +240,8 @@ export default function Projects() {
                                       <p className="text-text-muted">{project.result}</p>
                                     </div>
                                     {project.metrics && (
-                                      <div className="p-3 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
-                                        <TrendingUp size={14} className="shrink-0 mt-0.5" />
+                                      <div className="p-2.5 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
+                                        <TrendingUp size={13} className="shrink-0 mt-0.5" />
                                         <span>{project.metrics}</span>
                                       </div>
                                     )}
@@ -251,20 +252,21 @@ export default function Projects() {
                           </div>
                         )}
 
-                        <div>
-                          <div className="flex flex-wrap gap-2 mb-6">
+                        {/* Footer tags and badge flush at the bottom */}
+                        <div className="mt-auto pt-5 border-t border-white/5 flex flex-col gap-4">
+                          <div className="flex flex-wrap gap-1.5">
                             {project.tags.map((tag, i) => (
                               <span
                                 key={i}
-                                className="px-3 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
+                                className="px-2.5 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
                               >
                                 {tag}
                               </span>
                             ))}
                           </div>
 
-                          <div className="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/5">
-                            <Activity size={18} className="text-primary animate-pulse" />
+                          <div className="flex items-center gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/5">
+                            <Activity size={16} className="text-primary animate-pulse shrink-0" />
                             <span className="text-xs text-text-muted font-medium">
                               Production ready & Scalable architecture
                             </span>
@@ -317,7 +319,7 @@ export default function Projects() {
                 transition={{ duration: 0.4 }}
               >
                 {/* Mobile Apps Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
                   {projects.mobileApps.map((project, index) => (
                     <motion.div
                       key={project.title}
@@ -332,28 +334,29 @@ export default function Projects() {
                       
                       {/* Interactive Project Visual Image */}
                       {project.image && (
-                        <div className="relative w-full aspect-video overflow-hidden border-b border-white/5 bg-slate-950/40">
+                        <div className="relative w-full aspect-[16/10] overflow-hidden border-b border-white/5 bg-slate-950/40 shrink-0">
                           <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-transparent z-10" />
                           <img
                             src={project.image}
                             alt={project.title}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.3]"
+                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.25]"
                           />
                         </div>
                       )}
 
-                      <div className="p-8 md:p-10 flex flex-col h-full">
-                        <div className="flex justify-between items-start mb-6">
+                      <div className="p-7 md:p-8 flex flex-col flex-1">
+                        {/* Header & Meta */}
+                        <div className="flex justify-between items-start gap-4 mb-4">
                           <div>
-                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-3 inline-block">
+                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
                               {project.role}
                             </span>
-                            <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors font-heading leading-tight">
+                            <h3 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug">
                               {project.title}
                             </h3>
                           </div>
-                          <div className="flex gap-3 shrink-0">
+                          <div className="flex gap-2.5 shrink-0 pt-1">
                             <a 
                               href={project.link?.startsWith("https://github.com") ? project.link : "https://github.com/dinhxuanhieu97"} 
                               target="_blank" 
@@ -361,7 +364,7 @@ export default function Projects() {
                               className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
                               title="View Source Code"
                             >
-                              <Github size={18} />
+                              <Github size={17} />
                             </a>
                             {project.link && project.link !== "#" && !project.link.startsWith("https://github.com") && (
                               <a 
@@ -371,13 +374,13 @@ export default function Projects() {
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
                                 title="View Live Demo"
                               >
-                                <ExternalLink size={18} />
+                                <ExternalLink size={17} />
                               </a>
                             )}
                           </div>
                         </div>
 
-                        <p className="text-primary font-mono text-xs uppercase tracking-widest mb-4 font-bold">
+                        <p className="text-primary font-mono text-xs uppercase tracking-wider mb-3 font-bold">
                           {project.short}
                         </p>
 
@@ -385,7 +388,7 @@ export default function Projects() {
 
                         {/* Rich Case Study Details */}
                         {project.problem && (
-                          <div className="border-t border-white/5 pt-6 mb-6">
+                          <div className="border-t border-white/5 pt-4 mb-4">
                             <button
                               onClick={() => toggleExpand(project.title)}
                               className="flex items-center gap-2 text-xs font-bold font-heading text-primary hover:text-primary/80 transition-colors uppercase tracking-wider cursor-pointer"
@@ -404,12 +407,12 @@ export default function Projects() {
                               {expandedProjects[project.title] && (
                                 <motion.div
                                   initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                  animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                                  animate={{ height: "auto", opacity: 1, marginTop: 14 }}
                                   exit={{ height: 0, opacity: 0, marginTop: 0 }}
                                   transition={{ duration: 0.3, ease: "easeInOut" }}
                                   className="overflow-hidden text-left"
                                 >
-                                  <div className="space-y-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
+                                  <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
                                     <div>
                                       <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
                                         <AlertCircle size={12} /> The Challenge
@@ -429,8 +432,8 @@ export default function Projects() {
                                       <p className="text-text-muted">{project.result}</p>
                                     </div>
                                     {project.metrics && (
-                                      <div className="p-3 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
-                                        <TrendingUp size={14} className="shrink-0 mt-0.5" />
+                                      <div className="p-2.5 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
+                                        <TrendingUp size={13} className="shrink-0 mt-0.5" />
                                         <span>{project.metrics}</span>
                                       </div>
                                     )}
@@ -441,20 +444,21 @@ export default function Projects() {
                           </div>
                         )}
 
-                        <div>
-                          <div className="flex flex-wrap gap-2 mb-6">
+                        {/* Footer tags and badge flush at the bottom */}
+                        <div className="mt-auto pt-5 border-t border-white/5 flex flex-col gap-4">
+                          <div className="flex flex-wrap gap-1.5">
                             {project.tags.map((tag, i) => (
                               <span
                                 key={i}
-                                className="px-3 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
+                                className="px-2.5 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
                               >
                                 {tag}
                               </span>
                             ))}
                           </div>
 
-                          <div className="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/5">
-                            <Activity size={18} className="text-primary animate-pulse" />
+                          <div className="flex items-center gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/5">
+                            <Activity size={16} className="text-primary animate-pulse shrink-0" />
                             <span className="text-xs text-text-muted font-medium">
                               Production ready & Scalable architecture
                             </span>

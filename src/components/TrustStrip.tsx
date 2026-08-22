@@ -4,7 +4,7 @@ import { portfolioData } from "../data/portfolio";
 
 export default function TrustStrip() {
   return (
-    <section className="py-12 bg-surface/30 border-y border-white/5">
+    <section className="py-6 md:py-10 bg-surface/30 border-y border-white/5">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {portfolioData.trustStrip.map((item, index) => (

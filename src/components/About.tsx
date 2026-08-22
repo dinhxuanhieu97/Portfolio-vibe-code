@@ -6,15 +6,15 @@ export default function About() {
   const { about } = portfolioData;
 
   return (
-    <section id="about" className="py-24 px-6 relative bg-surface/10">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section id="about" className="py-12 md:py-16 lg:py-24 px-6 relative bg-surface/10">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           className="relative"
         >
-          <div className="aspect-square rounded-3xl overflow-hidden glass-panel border-white/10 relative group">
+          <div className="aspect-square max-w-md mx-auto lg:max-w-none rounded-3xl overflow-hidden glass-panel border-white/10 relative group">
             <img
               src="/avatar.jpg"
               alt="Dinh Hieu"
@@ -31,21 +31,24 @@ export default function About() {
           viewport={{ once: true }}
         >
           <span className="section-label">{about.label}</span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-8">{about.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 md:mb-8">{about.title}</h2>
           
-          <div className="space-y-6 text-text-muted leading-relaxed text-lg">
+          <div className="space-y-4 md:space-y-6 text-text-muted leading-relaxed text-base md:text-lg">
             {about.paragraphs.map((p, index) => (
               <p key={index}>{p}</p>
             ))}
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="mt-10 px-8 py-4 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 transition-all"
-          >
-            {about.button}
-          </motion.button>
+          <div className="flex justify-center lg:justify-start">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              className="mt-6 md:mt-10 px-8 py-4 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 transition-all cursor-pointer"
+            >
+              {about.button}
+            </motion.button>
+          </div>
         </motion.div>
       </div>
     </section>

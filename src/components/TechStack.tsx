@@ -30,13 +30,13 @@ export default function TechStack() {
   };
 
   return (
-    <section id="tech-stack" className="py-24 px-6 relative overflow-hidden">
+    <section id="tech-stack" className="py-12 md:py-16 lg:py-24 px-6 relative overflow-hidden">
       <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
       
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{techStack.label}</span>
-          <h2 className="text-4xl md:text-5xl font-bold font-heading">{techStack.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading">{techStack.title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

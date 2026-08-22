@@ -244,11 +244,11 @@ export const portfolioData = {
     categories: [
       {
         name: "AI-Assisted Development",
-        tools: "Vibe Coding, AI Coding Agents (Windsurf, Cursor, GitHub Copilot, Claude, Codex, v0)."
+        tools: "Vibe Coding, AI Coding Agents (Claude, GitHub Copilot, Codex, Windsurf, Cursor, v0)."
       },
       {
         name: "Languages & Frameworks",
-        tools: "PHP (Laravel), Node.js (NestJS), .NET, JavaScript (React.js), Python, HTML5/CSS3."
+        tools: "PHP (Laravel), Node.js (Nest.js, Express.js), .NET, JavaScript (Next.js, React.js), Python, HTML5/CSS3."
       },
       {
         name: "CMS & E-Commerce",

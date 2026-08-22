@@ -67,7 +67,7 @@ export default function Contact() {
   );
 
   return (
-    <section id="contact" className="py-24 px-6 relative bg-surface/10 overflow-hidden">
+    <section id="contact" className="py-12 md:py-16 lg:py-24 px-6 relative bg-surface/10 overflow-hidden">
       {/* Decorative top border line */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
       
@@ -76,12 +76,12 @@ export default function Contact() {
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{contact.label}</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading tracking-tight">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading tracking-tight">
             {contact.title}
           </h2>
-          <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
             {contact.mainText}
           </p>
         </div>

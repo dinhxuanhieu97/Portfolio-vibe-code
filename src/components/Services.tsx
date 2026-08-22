@@ -9,11 +9,11 @@ export default function Services() {
   const { services } = portfolioData;
 
   return (
-    <section id="services" className="py-24 px-6 relative">
+    <section id="services" className="py-12 md:py-16 lg:py-24 px-6 relative">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{services.label}</span>
-          <h2 className="text-4xl md:text-5xl font-bold">{services.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold">{services.title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -28,10 +28,12 @@ export default function Services() {
                 transition={{ delay: index * 0.1 }}
                 className="glass-card p-8 rounded-3xl"
               >
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary">
-                  <Icon size={24} />
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shrink-0">
+                    <Icon size={24} />
+                  </div>
+                  <h3 className="text-xl font-bold font-heading leading-snug">{service.title}</h3>
                 </div>
-                <h3 className="text-xl font-bold mb-4">{service.title}</h3>
                 <p className="text-text-muted leading-relaxed text-sm">
                   {service.description}
                 </p>

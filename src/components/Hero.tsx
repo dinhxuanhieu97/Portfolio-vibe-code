@@ -65,7 +65,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative pt-32 lg:pt-48 overflow-hidden min-h-screen flex flex-col justify-between">
+    <section id="home" className="relative pt-28 md:pt-36 lg:pt-48 overflow-hidden min-h-screen flex flex-col justify-between">
       {/* Background Glows */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 blur-[150px] rounded-full -z-10 animate-pulse"></div>
       <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-accent/5 blur-[150px] rounded-full -z-10 animate-pulse delay-1000"></div>
@@ -144,14 +144,14 @@ export default function Hero() {
       </div>
     </div>
 
-      <div className="mt-12">
+      <div className="mt-8 md:mt-12">
         <TrustStrip />
         
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="flex justify-center py-8"
+          className="flex justify-center py-4 md:py-8"
         >
           <motion.div
             animate={{ y: [0, 8, 0] }}
