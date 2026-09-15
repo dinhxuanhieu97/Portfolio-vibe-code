@@ -6,6 +6,7 @@ import {
   Activity, 
   Globe, 
   Smartphone, 
+  Apple,
   Link2, 
   BookOpen, 
   ChevronDown, 
@@ -165,27 +166,39 @@ export default function Projects() {
                             </h3>
                           </div>
                           <div className="flex gap-2.5 shrink-0 pt-1">
-                            {project.link?.startsWith("https://github.com") ? (
+                            {project.link && (
                               <a 
                                 href={project.link} 
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="View Source Code"
+                                title="Xem Website"
+                              >
+                                <Globe size={17} />
+                              </a>
+                            )}
+                            {project.appStore && (
+                              <a 
+                                href={project.appStore} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="Xem trên App Store"
+                              >
+                                <Apple size={17} />
+                              </a>
+                            )}
+                            {project.github && (
+                              <a 
+                                href={project.github} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="Xem Source Code (GitHub)"
                               >
                                 <Github size={17} />
                               </a>
-                            ) : project.link && project.link !== "#" ? (
-                              <a 
-                                href={project.link} 
-                                target="_blank" 
-                                rel="noreferrer" 
-                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem Live Website"
-                              >
-                                <ExternalLink size={17} />
-                              </a>
-                            ) : null}
+                            )}
                           </div>
                         </div>
 
@@ -195,36 +208,53 @@ export default function Projects() {
 
                         {renderDescription(project.description)}
 
-                        {/* Action Buttons: Live Website & Case Study Details */}
+                        {/* Action Buttons: Live Website, App Store, GitHub & Case Study Details */}
                         <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
-                          {project.link && !project.link.startsWith("https://github.com") ? (
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
-                            >
-                              <Globe size={14} />
-                              <span>XEM WEBSITE</span>
-                              <ExternalLink size={13} />
-                            </a>
-                          ) : (
-                            <a
-                              href={project.link || "https://github.com/dinhxuanhieu97"}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
-                            >
-                              <Github size={14} />
-                              <span>XEM GITHUB</span>
-                              <ExternalLink size={13} />
-                            </a>
-                          )}
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            {project.link && (
+                              <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
+                              >
+                                <Globe size={14} />
+                                <span>XEM WEBSITE</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+
+                            {project.appStore && (
+                              <a
+                                href={project.appStore}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                              >
+                                <Apple size={14} />
+                                <span>APP STORE</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+
+                            {project.github && (
+                              <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                              >
+                                <Github size={14} />
+                                <span>XEM GITHUB</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+                          </div>
 
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5"
+                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5 ml-auto"
                             >
                               <BookOpen size={14} />
                               <span>{expandedProjects[project.title] ? "Ẩn Case Study" : "Chi tiết Case Study"}</span>
@@ -382,27 +412,39 @@ export default function Projects() {
                             </h3>
                           </div>
                           <div className="flex gap-2.5 shrink-0 pt-1">
-                            {project.link?.startsWith("https://github.com") ? (
+                            {project.link && (
                               <a 
                                 href={project.link} 
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="View Source Code"
+                                title="Xem Website"
+                              >
+                                <Globe size={17} />
+                              </a>
+                            )}
+                            {project.appStore && (
+                              <a 
+                                href={project.appStore} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="Xem trên App Store"
+                              >
+                                <Apple size={17} />
+                              </a>
+                            )}
+                            {project.github && (
+                              <a 
+                                href={project.github} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="Xem Source Code (GitHub)"
                               >
                                 <Github size={17} />
                               </a>
-                            ) : project.link && project.link !== "#" ? (
-                              <a 
-                                href={project.link} 
-                                target="_blank" 
-                                rel="noreferrer" 
-                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem Demo"
-                              >
-                                <ExternalLink size={17} />
-                              </a>
-                            ) : null}
+                            )}
                           </div>
                         </div>
 
@@ -412,36 +454,53 @@ export default function Projects() {
 
                         {renderDescription(project.description)}
 
-                        {/* Action Buttons: Live Website / Source Code & Case Study Details */}
+                        {/* Action Buttons: Live Website, App Store, GitHub & Case Study Details */}
                         <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
-                          {project.link && !project.link.startsWith("https://github.com") ? (
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
-                            >
-                              <Globe size={14} />
-                              <span>XEM WEBSITE</span>
-                              <ExternalLink size={13} />
-                            </a>
-                          ) : (
-                            <a
-                              href={project.link || "https://github.com/dinhxuanhieu97"}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
-                            >
-                              <Github size={14} />
-                              <span>XEM GITHUB</span>
-                              <ExternalLink size={13} />
-                            </a>
-                          )}
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            {project.link && (
+                              <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
+                              >
+                                <Globe size={14} />
+                                <span>XEM WEBSITE</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+
+                            {project.appStore && (
+                              <a
+                                href={project.appStore}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                              >
+                                <Apple size={14} />
+                                <span>APP STORE</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+
+                            {project.github && (
+                              <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                              >
+                                <Github size={14} />
+                                <span>XEM GITHUB</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+                          </div>
 
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5"
+                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5 ml-auto"
                             >
                               <BookOpen size={14} />
                               <span>{expandedProjects[project.title] ? "Ẩn Case Study" : "Chi tiết Case Study"}</span>
