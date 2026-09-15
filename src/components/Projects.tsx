@@ -165,26 +165,27 @@ export default function Projects() {
                             </h3>
                           </div>
                           <div className="flex gap-2.5 shrink-0 pt-1">
-                            <a 
-                              href={project.link?.startsWith("https://github.com") ? project.link : "https://github.com/dinhxuanhieu97"} 
-                              target="_blank" 
-                              rel="noreferrer" 
-                              className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                              title="View Source Code"
-                            >
-                              <Github size={17} />
-                            </a>
-                            {project.link && project.link !== "#" && !project.link.startsWith("https://github.com") && (
+                            {project.link?.startsWith("https://github.com") ? (
                               <a 
                                 href={project.link} 
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="View Live Demo"
+                                title="View Source Code"
+                              >
+                                <Github size={17} />
+                              </a>
+                            ) : project.link && project.link !== "#" ? (
+                              <a 
+                                href={project.link} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="Xem Live Website"
                               >
                                 <ExternalLink size={17} />
                               </a>
-                            )}
+                            ) : null}
                           </div>
                         </div>
 
@@ -194,15 +195,39 @@ export default function Projects() {
 
                         {renderDescription(project.description)}
 
-                        {/* Rich Case Study Details */}
-                        {project.problem && (
-                          <div className="border-t border-white/5 pt-4 mb-4">
+                        {/* Action Buttons: Live Website & Case Study Details */}
+                        <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
+                          {project.link && !project.link.startsWith("https://github.com") ? (
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
+                            >
+                              <Globe size={14} />
+                              <span>XEM WEBSITE</span>
+                              <ExternalLink size={13} />
+                            </a>
+                          ) : (
+                            <a
+                              href={project.link || "https://github.com/dinhxuanhieu97"}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                            >
+                              <Github size={14} />
+                              <span>XEM GITHUB</span>
+                              <ExternalLink size={13} />
+                            </a>
+                          )}
+
+                          {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className="flex items-center gap-2 text-xs font-bold font-heading text-primary hover:text-primary/80 transition-colors uppercase tracking-wider cursor-pointer"
+                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5"
                             >
                               <BookOpen size={14} />
-                              {expandedProjects[project.title] ? "Hide Case Study" : "View Case Study"}
+                              <span>{expandedProjects[project.title] ? "Ẩn Case Study" : "Chi tiết Case Study"}</span>
                               <motion.span
                                 animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
                                 transition={{ duration: 0.2 }}
@@ -210,17 +235,19 @@ export default function Projects() {
                                 <ChevronDown size={14} />
                               </motion.span>
                             </button>
+                          )}
+                        </div>
 
-                            <AnimatePresence initial={false}>
-                              {expandedProjects[project.title] && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                  animate={{ height: "auto", opacity: 1, marginTop: 14 }}
-                                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                                  className="overflow-hidden text-left"
-                                >
-                                  <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
+                        <AnimatePresence initial={false}>
+                          {project.problem && expandedProjects[project.title] && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                              animate={{ height: "auto", opacity: 1, marginTop: 14 }}
+                              exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                              transition={{ duration: 0.3, ease: "easeInOut" }}
+                              className="overflow-hidden text-left mb-4"
+                            >
+                              <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
                                     <div>
                                       <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
                                         <AlertCircle size={12} /> The Challenge
@@ -249,8 +276,6 @@ export default function Projects() {
                                 </motion.div>
                               )}
                             </AnimatePresence>
-                          </div>
-                        )}
 
                         {/* Footer tags and badge flush at the bottom */}
                         <div className="mt-auto pt-5 border-t border-white/5 flex flex-col gap-4">
@@ -357,26 +382,27 @@ export default function Projects() {
                             </h3>
                           </div>
                           <div className="flex gap-2.5 shrink-0 pt-1">
-                            <a 
-                              href={project.link?.startsWith("https://github.com") ? project.link : "https://github.com/dinhxuanhieu97"} 
-                              target="_blank" 
-                              rel="noreferrer" 
-                              className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                              title="View Source Code"
-                            >
-                              <Github size={17} />
-                            </a>
-                            {project.link && project.link !== "#" && !project.link.startsWith("https://github.com") && (
+                            {project.link?.startsWith("https://github.com") ? (
                               <a 
                                 href={project.link} 
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="View Live Demo"
+                                title="View Source Code"
+                              >
+                                <Github size={17} />
+                              </a>
+                            ) : project.link && project.link !== "#" ? (
+                              <a 
+                                href={project.link} 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
+                                title="Xem Demo"
                               >
                                 <ExternalLink size={17} />
                               </a>
-                            )}
+                            ) : null}
                           </div>
                         </div>
 
@@ -386,15 +412,39 @@ export default function Projects() {
 
                         {renderDescription(project.description)}
 
-                        {/* Rich Case Study Details */}
-                        {project.problem && (
-                          <div className="border-t border-white/5 pt-4 mb-4">
+                        {/* Action Buttons: Live Website / Source Code & Case Study Details */}
+                        <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
+                          {project.link && !project.link.startsWith("https://github.com") ? (
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
+                            >
+                              <Globe size={14} />
+                              <span>XEM WEBSITE</span>
+                              <ExternalLink size={13} />
+                            </a>
+                          ) : (
+                            <a
+                              href={project.link || "https://github.com/dinhxuanhieu97"}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                            >
+                              <Github size={14} />
+                              <span>XEM GITHUB</span>
+                              <ExternalLink size={13} />
+                            </a>
+                          )}
+
+                          {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className="flex items-center gap-2 text-xs font-bold font-heading text-primary hover:text-primary/80 transition-colors uppercase tracking-wider cursor-pointer"
+                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5"
                             >
                               <BookOpen size={14} />
-                              {expandedProjects[project.title] ? "Hide Case Study" : "View Case Study"}
+                              <span>{expandedProjects[project.title] ? "Ẩn Case Study" : "Chi tiết Case Study"}</span>
                               <motion.span
                                 animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
                                 transition={{ duration: 0.2 }}
@@ -402,17 +452,19 @@ export default function Projects() {
                                 <ChevronDown size={14} />
                               </motion.span>
                             </button>
+                          )}
+                        </div>
 
-                            <AnimatePresence initial={false}>
-                              {expandedProjects[project.title] && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                  animate={{ height: "auto", opacity: 1, marginTop: 14 }}
-                                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                                  className="overflow-hidden text-left"
-                                >
-                                  <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
+                        <AnimatePresence initial={false}>
+                          {project.problem && expandedProjects[project.title] && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                              animate={{ height: "auto", opacity: 1, marginTop: 14 }}
+                              exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                              transition={{ duration: 0.3, ease: "easeInOut" }}
+                              className="overflow-hidden text-left mb-4"
+                            >
+                              <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
                                     <div>
                                       <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
                                         <AlertCircle size={12} /> The Challenge
@@ -441,8 +493,6 @@ export default function Projects() {
                                 </motion.div>
                               )}
                             </AnimatePresence>
-                          </div>
-                        )}
 
                         {/* Footer tags and badge flush at the bottom */}
                         <div className="mt-auto pt-5 border-t border-white/5 flex flex-col gap-4">
@@ -474,8 +524,15 @@ export default function Projects() {
         </div>
 
         <div className="mt-20 text-center">
-          <a href="#contact" className="btn-secondary inline-flex items-center gap-2 cursor-pointer">
-            {projects.button} <ChevronDown size={16} className="animate-bounce" />
+          <a 
+            href="https://github.com/dinhxuanhieu97?tab=repositories" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="btn-secondary inline-flex items-center gap-2.5 cursor-pointer group hover:border-primary/40 hover:text-primary transition-all duration-300"
+          >
+            <Github size={18} className="text-primary transition-transform group-hover:scale-110" />
+            <span>{projects.button}</span>
+            <ExternalLink size={15} className="opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
           </a>
         </div>
       </div>

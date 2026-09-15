@@ -90,7 +90,7 @@ export default function Header() {
             <Github size={18} />
           </a>
           <a
-            href="https://www.linkedin.com/in/hieu-xuan-4b9a26144/"
+            href="https://www.linkedin.com/in/hieudinh-dev"
             target="_blank"
             rel="noreferrer"
             className="hover:text-primary transition-colors hidden lg:block"
@@ -205,7 +205,7 @@ export default function Header() {
                   <a href="https://github.com/dinhxuanhieu97" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="GitHub">
                     <Github size={24} />
                   </a>
-                  <a href="https://www.linkedin.com/in/hieu-xuan-4b9a26144/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="LinkedIn">
+                  <a href="https://www.linkedin.com/in/hieudinh-dev" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="LinkedIn">
                     <Linkedin size={24} />
                   </a>
                   <a href="https://zalo.me/0345995727" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="Chat on Zalo">

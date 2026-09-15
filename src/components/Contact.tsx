@@ -51,7 +51,7 @@ export default function Contact() {
     "Connect on LinkedIn": {
       icon: Linkedin,
       title: "LinkedIn",
-      desc: "Hieu Xuan",
+      desc: "hieudinh-dev",
       colorClass: "hover:text-sky-400 hover:border-sky-500/40 hover:shadow-sky-500/5",
       iconBg: "bg-sky-500/10 text-sky-400 border border-sky-500/20",
       actionText: "Connect"

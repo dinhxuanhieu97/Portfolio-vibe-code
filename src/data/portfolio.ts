@@ -306,7 +306,7 @@ export const portfolioData = {
       { name: "Contact Me", href: "tel:0345995727", type: "primary" },
       { name: "Send an Email", href: "mailto:dxhieu97@gmail.com", type: "secondary" },
       { name: "View GitHub", href: "https://github.com/dinhxuanhieu97", type: "icon" },
-      { name: "Connect on LinkedIn", href: "https://www.linkedin.com/in/hieu-xuan-4b9a26144/", type: "icon" },
+      { name: "Connect on LinkedIn", href: "https://www.linkedin.com/in/hieudinh-dev", type: "icon" },
       { name: "Chat on Zalo", href: "https://zalo.me/0345995727", type: "icon" },
       { name: "Chat on WhatsApp", href: "https://wa.me/84345995727", type: "icon" },
     ],
