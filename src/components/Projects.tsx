@@ -148,6 +148,10 @@ export default function Projects() {
                           <img
                             src={project.image}
                             alt={project.title}
+                            loading="lazy"
+                            decoding="async"
+                            width={project.imageWidth || 1200}
+                            height={project.imageHeight || 630}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.25]"
                           />
@@ -394,6 +398,10 @@ export default function Projects() {
                           <img
                             src={project.image}
                             alt={project.title}
+                            loading="lazy"
+                            decoding="async"
+                            width={project.imageWidth || 1000}
+                            height={project.imageHeight || 1334}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.25]"
                           />

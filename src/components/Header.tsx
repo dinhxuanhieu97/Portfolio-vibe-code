@@ -53,9 +53,18 @@ export default function Header() {
       >
         <a
           href="#home"
-          className="text-lg md:text-sm lg:text-xl font-bold tracking-tighter z-50 gradient-text hover:opacity-80 transition-opacity whitespace-nowrap md:pr-4 lg:pr-0"
+          className="flex items-center text-lg md:text-sm lg:text-xl font-bold tracking-tighter z-50 group hover:opacity-85 transition-opacity whitespace-nowrap md:pr-4 lg:pr-0"
         >
-          Dinh Hieu<span className="text-primary">.</span>
+          <img
+            src="/logo-dinh-hieu.webp"
+            alt="Dinh Hieu Logo"
+            width={32}
+            height={32}
+            className="w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
+          />
+          <span className="gradient-text font-bold">
+            Dinh Hieu<span className="text-primary">.</span>
+          </span>
         </a>
 
         {/* Desktop Navigation */}
@@ -155,9 +164,18 @@ export default function Header() {
                 <a
                   href="#home"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-lg font-bold tracking-tighter gradient-text hover:opacity-80 transition-opacity whitespace-nowrap"
+                  className="flex items-center text-lg font-bold tracking-tighter hover:opacity-85 transition-opacity whitespace-nowrap group"
                 >
-                  Dinh Hieu<span className="text-primary">.</span>
+                  <img
+                    src="/logo-dinh-hieu.webp"
+                    alt="Dinh Hieu Logo"
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="gradient-text font-bold">
+                    Dinh Hieu<span className="text-primary">.</span>
+                  </span>
                 </a>
                 <div className="flex items-center gap-1">
                   <button

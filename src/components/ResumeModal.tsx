@@ -42,15 +42,24 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean; onCl
             <div className="p-4 md:p-8 overflow-y-auto flex-1 bg-[var(--color-bg)]">
               <div className="max-w-3xl mx-auto bg-[var(--color-surface)] p-8 md:p-12 rounded-xl shadow-sm border border-[var(--color-border)]">
                 {/* Header */}
-                <div className="mb-10 text-center md:text-left border-b border-[var(--color-border)] pb-8">
-                  <h1 className="text-4xl font-bold gradient-text mb-2">Dinh Hieu</h1>
-                  <p className="text-lg text-[var(--color-primary)] font-medium mb-4">Senior Frontend Developer</p>
-                  <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-[var(--color-text-muted)]">
-                    <span>dxhieu97@gmail.com</span>
-                    <span className="hidden md:inline">•</span>
-                    <span>+84 345 995 727</span>
-                    <span className="hidden md:inline">•</span>
-                    <span>Ho Chi Minh City, Vietnam</span>
+                <div className="mb-10 text-center md:text-left border-b border-[var(--color-border)] pb-8 flex flex-col md:flex-row items-center md:items-start gap-5">
+                  <img
+                    src="/logo-dinh-hieu.webp"
+                    alt="Dinh Hieu Logo"
+                    width={56}
+                    height={56}
+                    className="w-14 h-14 object-contain rounded-xl shadow-sm border border-[var(--color-border)] bg-[var(--color-bg)] p-1 shrink-0"
+                  />
+                  <div>
+                    <h1 className="text-4xl font-bold gradient-text mb-2">Dinh Hieu</h1>
+                    <p className="text-lg text-[var(--color-primary)] font-medium mb-4">Senior Frontend Developer</p>
+                    <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-[var(--color-text-muted)]">
+                      <span>dxhieu97@gmail.com</span>
+                      <span className="hidden md:inline">•</span>
+                      <span>+84 345 995 727</span>
+                      <span className="hidden md:inline">•</span>
+                      <span>Ho Chi Minh City, Vietnam</span>
+                    </div>
                   </div>
                 </div>
 

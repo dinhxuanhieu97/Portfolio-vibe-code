@@ -16,8 +16,12 @@ export default function About() {
         >
           <div className="aspect-square max-w-md mx-auto lg:max-w-none rounded-3xl overflow-hidden glass-panel border-white/10 relative group">
             <img
-              src="/avatar.jpg"
+              src="/avatar.webp"
               alt="Dinh Hieu"
+              loading="lazy"
+              decoding="async"
+              width={600}
+              height={756}
               className="w-full h-full object-cover scale-100 group-hover:scale-105 transition-all duration-700"
               referrerPolicy="no-referrer"
             />
