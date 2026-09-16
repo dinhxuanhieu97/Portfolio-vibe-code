@@ -24,17 +24,26 @@ export default function Services() {
                 key={index}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -6, scale: 1.02 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="glass-card p-8 rounded-3xl"
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="glass-card group relative p-8 rounded-3xl border border-slate-200/90 dark:border-white/10 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-2xl hover:shadow-primary/15 dark:hover:shadow-primary/25 bg-white/70 dark:bg-white/[0.03] hover:bg-white/95 dark:hover:bg-white/[0.07] backdrop-blur-xl hover:backdrop-blur-2xl overflow-hidden"
               >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shrink-0">
+                {/* Subtle glass gradient overlay on hover */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-3xl" />
+                
+                {/* Diagonal glass light streak on hover */}
+                <div className="absolute -inset-full top-0 bg-gradient-to-r from-transparent via-white/30 dark:via-white/10 to-transparent -rotate-45 translate-x-[-100%] group-hover:translate-x-[200%] transition-transform duration-1000 ease-out pointer-events-none" />
+
+                <div className="flex items-center gap-4 mb-4 relative z-10">
+                  <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/30 transition-all duration-300 shrink-0">
                     <Icon size={24} />
                   </div>
-                  <h3 className="text-xl font-bold font-heading leading-snug">{service.title}</h3>
+                  <h3 className="text-xl font-bold font-heading leading-snug group-hover:text-primary transition-colors duration-200">
+                    {service.title}
+                  </h3>
                 </div>
-                <p className="text-text-muted leading-relaxed text-sm">
+                <p className="text-text-muted leading-relaxed text-sm relative z-10">
                   {service.description}
                 </p>
               </motion.div>

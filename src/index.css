@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -115,11 +117,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @utility btn-primary {
-  @apply bg-primary text-bg font-bold rounded-full px-8 py-4 hover:scale-[1.02] transition-all duration-300 shadow-xl shadow-primary/20 flex items-center justify-center gap-2;
+  @apply bg-primary text-white font-bold rounded-full px-8 py-4 hover:scale-[1.02] hover:bg-primary/95 transition-all duration-300 shadow-xl shadow-primary/20 flex items-center justify-center gap-2;
 }
 
 @utility btn-secondary {
-  @apply border border-white/10 text-text font-bold rounded-full px-8 py-4 hover:bg-white/5 transition-all duration-300 flex items-center justify-center gap-2;
+  @apply border border-slate-300 dark:border-white/10 text-text font-bold rounded-full px-8 py-4 hover:bg-primary/10 dark:hover:bg-white/5 hover:text-primary dark:hover:text-primary hover:border-primary/40 dark:hover:border-primary/40 transition-all duration-300 flex items-center justify-center gap-2;
 }
 
 /* Base styles for standard classes */

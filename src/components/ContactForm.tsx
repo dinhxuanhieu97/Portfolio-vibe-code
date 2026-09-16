@@ -294,10 +294,10 @@ export default function ContactForm() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="p-8 rounded-2xl glass-panel border-white/10 text-left space-y-6"
+      className="p-8 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/10 shadow-xl shadow-slate-200/40 dark:shadow-none text-left space-y-6"
     >
       <motion.div variants={itemVariants}>
-        <label className="block text-sm font-medium text-text-muted mb-2">Full Name *</label>
+        <label className="block text-sm font-medium text-slate-700 dark:text-text-muted mb-2">Full Name *</label>
         <input 
           name="name" 
           required 
@@ -305,11 +305,11 @@ export default function ContactForm() {
           placeholder="Your full name"
           onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity("Please enter your name.")}
           onInput={(e) => (e.target as HTMLInputElement).setCustomValidity("")}
-          className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
+          className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-white/70 dark:bg-bg/50 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/25 focus:border-primary dark:focus:border-primary focus:ring-4 focus:ring-primary/10 dark:focus:ring-primary/20 focus:bg-white dark:focus:bg-bg/80 outline-none transition-all duration-200 shadow-sm focus:shadow-md focus:shadow-primary/5 text-text placeholder:text-text-muted/60 dark:placeholder:text-text-muted/30" 
         />
       </motion.div>
       <motion.div variants={itemVariants}>
-        <label className="block text-sm font-medium text-text-muted mb-2">Email Address *</label>
+        <label className="block text-sm font-medium text-slate-700 dark:text-text-muted mb-2">Email Address *</label>
         <input 
           name="email" 
           type="email" 
@@ -325,12 +325,12 @@ export default function ContactForm() {
             }
           }}
           onInput={(e) => (e.target as HTMLInputElement).setCustomValidity("")}
-          className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
+          className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-white/70 dark:bg-bg/50 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/25 focus:border-primary dark:focus:border-primary focus:ring-4 focus:ring-primary/10 dark:focus:ring-primary/20 focus:bg-white dark:focus:bg-bg/80 outline-none transition-all duration-200 shadow-sm focus:shadow-md focus:shadow-primary/5 text-text placeholder:text-text-muted/60 dark:placeholder:text-text-muted/30" 
         />
       </motion.div>
       <motion.div variants={itemVariants}>
-        <label className="block text-sm font-medium text-text-muted mb-2">
-          Phone Number <span className="text-xs text-text-muted/50">(Optional)</span>
+        <label className="block text-sm font-medium text-slate-700 dark:text-text-muted mb-2">
+          Phone Number <span className="text-xs text-text-muted/60 dark:text-text-muted/50">(Optional)</span>
         </label>
         <input 
           name="phone" 
@@ -339,18 +339,20 @@ export default function ContactForm() {
           value={phone}
           onChange={handlePhoneChange}
           placeholder="Your phone number"
-          className={`w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border outline-none transition-all placeholder:text-text-muted/30 ${
-            phoneError ? "border-red-500/50 focus:border-red-500" : "border-white/10 focus:border-primary"
+          className={`w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-white/70 dark:bg-bg/50 border outline-none transition-all duration-200 shadow-sm focus:shadow-md focus:shadow-primary/5 text-text placeholder:text-text-muted/60 dark:placeholder:text-text-muted/30 ${
+            phoneError 
+              ? "border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10" 
+              : "border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/25 focus:border-primary dark:focus:border-primary focus:ring-4 focus:ring-primary/10 dark:focus:ring-primary/20 focus:bg-white dark:focus:bg-bg/80"
           }`} 
         />
         {phoneError && (
-          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+          <p className="text-red-500 dark:text-red-400 text-xs mt-2 flex items-center gap-1 font-medium">
             <AlertTriangle size={12} /> {phoneError}
           </p>
         )}
       </motion.div>
       <motion.div variants={itemVariants}>
-        <label className="block text-sm font-medium text-text-muted mb-2">Your Message *</label>
+        <label className="block text-sm font-medium text-slate-700 dark:text-text-muted mb-2">Your Message *</label>
         <textarea 
           name="message" 
           required 
@@ -358,7 +360,7 @@ export default function ContactForm() {
           placeholder="Tell me about your project or inquiry..."
           onInvalid={(e) => (e.target as HTMLTextAreaElement).setCustomValidity("Please enter your message.")}
           onInput={(e) => (e.target as HTMLTextAreaElement).setCustomValidity("")}
-          className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
+          className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-white/70 dark:bg-bg/50 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/25 focus:border-primary dark:focus:border-primary focus:ring-4 focus:ring-primary/10 dark:focus:ring-primary/20 focus:bg-white dark:focus:bg-bg/80 outline-none transition-all duration-200 shadow-sm focus:shadow-md focus:shadow-primary/5 text-text placeholder:text-text-muted/60 dark:placeholder:text-text-muted/30 resize-y" 
         />
       </motion.div>
       <motion.div variants={itemVariants}>
@@ -367,7 +369,7 @@ export default function ContactForm() {
           whileTap={{ scale: 0.98 }}
           disabled={status === "sending" || !!phoneError}
           type="submit"
-          className="w-full py-4 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-4 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
         >
           {status === "sending" ? "Sending..." : <>Send Message <Send size={18} /></>}
         </motion.button>

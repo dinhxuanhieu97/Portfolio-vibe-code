@@ -48,7 +48,7 @@ export default function About() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-              className="mt-6 md:mt-10 px-8 py-4 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 transition-all cursor-pointer"
+              className="mt-6 md:mt-10 px-8 py-4 bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-text rounded-full font-bold hover:bg-primary/10 dark:hover:bg-white/10 hover:text-primary dark:hover:text-primary hover:border-primary/40 dark:hover:border-primary/40 transition-all cursor-pointer shadow-sm"
             >
               {about.button}
             </motion.button>

@@ -27,40 +27,40 @@ export default function Contact() {
       icon: Mail,
       title: "Email Address",
       desc: "dxhieu97@gmail.com",
-      colorClass: "hover:text-rose-400 hover:border-rose-500/40 hover:shadow-rose-500/5",
-      iconBg: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
+      colorClass: "hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/40 hover:shadow-rose-500/5",
+      iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
       actionText: "Send Mail"
     },
     "Zalo Chat": {
       icon: Send,
       title: "Zalo Message",
       desc: "0345 995 727",
-      colorClass: "hover:text-blue-400 hover:border-blue-500/40 hover:shadow-blue-500/5",
-      iconBg: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
+      colorClass: "hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/40 hover:shadow-blue-500/5",
+      iconBg: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20",
       actionText: "Open Zalo"
     },
     "WhatsApp": {
       icon: MessagesSquare,
       title: "WhatsApp",
       desc: "+84 345 995 727",
-      colorClass: "hover:text-emerald-400 hover:border-emerald-500/40 hover:shadow-emerald-500/5",
-      iconBg: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+      colorClass: "hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 hover:shadow-emerald-500/5",
+      iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
       actionText: "Chat Now"
     },
     "GitHub Profile": {
       icon: Github,
       title: "GitHub Profile",
       desc: "dinhxuanhieu97",
-      colorClass: "hover:text-white hover:border-white/40 hover:shadow-white/5",
-      iconBg: "bg-white/10 text-white border border-white/20",
+      colorClass: "hover:text-primary dark:hover:text-white hover:border-primary/40 dark:hover:border-white/40 hover:shadow-primary/10 dark:hover:shadow-white/5",
+      iconBg: "bg-slate-900/10 dark:bg-white/10 text-slate-800 dark:text-white border border-slate-300 dark:border-white/20",
       actionText: "View Code"
     },
     "LinkedIn": {
       icon: Linkedin,
       title: "LinkedIn",
       desc: "hieudinh-dev",
-      colorClass: "hover:text-sky-400 hover:border-sky-500/40 hover:shadow-sky-500/5",
-      iconBg: "bg-sky-500/10 text-sky-400 border border-sky-500/20",
+      colorClass: "hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 hover:shadow-sky-500/5",
+      iconBg: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20",
       actionText: "Connect"
     }
   };
@@ -126,7 +126,7 @@ export default function Contact() {
                       rel={link.name === "Email Me" ? undefined : "noreferrer"}
                       whileHover={{ y: -3, scale: 1.01 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className={`group flex items-center gap-4 p-4 rounded-2xl glass-panel border border-white/5 hover:bg-white/[0.01] transition-all shadow-md ${config.colorClass}`}
+                      className={`group flex items-center gap-4 p-4 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:bg-slate-100/50 dark:hover:bg-white/[0.01] transition-all shadow-md ${config.colorClass}`}
                     >
                       <div className={`p-3 rounded-xl transition-all group-hover:scale-110 ${config.iconBg}`}>
                         <Icon size={20} />
@@ -135,11 +135,11 @@ export default function Contact() {
                         <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-0.5">
                           {config.title}
                         </div>
-                        <div className="text-base font-semibold truncate text-text-primary">
+                        <div className="text-base font-semibold truncate text-text group-hover:text-current transition-colors">
                           {config.desc}
                         </div>
                       </div>
-                      <div className="text-xs font-mono text-text-muted group-hover:text-text-primary transition-colors flex items-center gap-1">
+                      <div className="text-xs font-mono text-text-muted group-hover:text-current transition-colors flex items-center gap-1">
                         {config.actionText}
                         <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
                       </div>
@@ -167,19 +167,19 @@ export default function Contact() {
                       rel="noreferrer"
                       whileHover={{ y: -3, scale: 1.02 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className={`group flex flex-col justify-between p-4 rounded-2xl glass-panel border border-white/5 hover:bg-white/[0.01] transition-all shadow-md min-h-[116px] ${config.colorClass}`}
+                      className={`group flex flex-col justify-between p-4 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:bg-slate-100/50 dark:hover:bg-white/[0.01] transition-all shadow-md min-h-[116px] ${config.colorClass}`}
                     >
                       <div className="flex items-center justify-between">
                         <div className={`p-2.5 rounded-xl transition-all group-hover:scale-110 ${config.iconBg}`}>
                           <Icon size={18} />
                         </div>
-                        <ExternalLink size={12} className="text-text-muted/30 group-hover:text-text-primary transition-colors" />
+                        <ExternalLink size={12} className="text-text-muted/40 group-hover:text-current transition-colors" />
                       </div>
                       <div className="mt-3">
                         <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-0.5">
                           {config.title}
                         </div>
-                        <div className="text-sm font-semibold truncate text-text-primary">
+                        <div className="text-sm font-semibold truncate text-text group-hover:text-current transition-colors">
                           {config.desc}
                         </div>
                       </div>

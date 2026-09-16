@@ -84,7 +84,7 @@ export default function Projects() {
             className={`px-6 py-3 rounded-full font-bold font-heading text-sm transition-all duration-300 relative cursor-pointer border ${
               activeTab === "websites" 
                 ? "text-primary border-primary/30" 
-                : "text-text-muted hover:text-white border-white/5 bg-white/5"
+                : "text-text-muted hover:text-primary border-slate-200/60 dark:border-white/5 bg-slate-100/60 dark:bg-white/5"
             }`}
           >
             {activeTab === "websites" && (
@@ -103,7 +103,7 @@ export default function Projects() {
             className={`px-6 py-3 rounded-full font-bold font-heading text-sm transition-all duration-300 relative cursor-pointer border ${
               activeTab === "mobile" 
                 ? "text-primary border-primary/30" 
-                : "text-text-muted hover:text-white border-white/5 bg-white/5"
+                : "text-text-muted hover:text-primary border-slate-200/60 dark:border-white/5 bg-slate-100/60 dark:bg-white/5"
             }`}
           >
             {activeTab === "mobile" && (
@@ -242,7 +242,7 @@ export default function Projects() {
                                 href={project.appStore}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
                               >
                                 <Apple size={14} />
                                 <span>APP STORE</span>
@@ -255,7 +255,7 @@ export default function Projects() {
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
                                 <span>VIEW GITHUB</span>
@@ -267,19 +267,19 @@ export default function Projects() {
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 group ${
                                 expandedProjects[project.title]
                                   ? "bg-primary/15 text-primary border-primary/30 shadow-primary/10"
-                                  : "bg-white/5 hover:bg-white/10 text-text-muted hover:text-white border-white/10 hover:border-white/20"
+                                  : "bg-slate-100/90 dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-primary/15 text-slate-700 dark:text-text-muted hover:text-primary dark:hover:text-primary border-slate-300 dark:border-white/10 hover:border-primary/40 dark:hover:border-primary/40"
                               }`}
                               aria-expanded={!!expandedProjects[project.title]}
                             >
-                              <BookOpen size={14} className={expandedProjects[project.title] ? "text-primary" : "text-text-muted"} />
+                              <BookOpen size={14} className={expandedProjects[project.title] ? "text-primary" : "text-slate-500 dark:text-text-muted group-hover:text-primary transition-colors"} />
                               <span>{expandedProjects[project.title] ? "Hide Case Study" : "Case Study Breakdown"}</span>
                               <motion.span
                                 animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
                                 transition={{ duration: 0.2 }}
-                                className="shrink-0"
+                                className="shrink-0 text-slate-500 dark:text-text-muted group-hover:text-primary transition-colors"
                               >
                                 <ChevronDown size={14} />
                               </motion.span>
@@ -338,7 +338,7 @@ export default function Projects() {
                                       <span className="font-bold font-mono block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">
                                         Measured Impact & Performance:
                                       </span>
-                                      <span className="font-medium text-text-primary leading-normal">{project.metrics}</span>
+                                      <span className="font-medium text-text leading-normal">{project.metrics}</span>
                                     </div>
                                   </div>
                                 )}
@@ -390,11 +390,11 @@ export default function Projects() {
                           target="_blank"
                           rel="noreferrer"
                           whileHover={{ y: -4, scale: 1.02 }}
-                          className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/30 hover:bg-white/10 transition-all duration-300 text-left group"
+                          className="glass-panel relative flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 hover:border-primary/40 dark:hover:border-primary/40 shadow-md hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 text-left group overflow-hidden"
                         >
                           <div className="truncate pr-2">
-                            <span className="text-xs font-mono text-primary font-bold block opacity-60">Website</span>
-                            <span className="text-sm font-bold text-text-muted group-hover:text-white transition-colors truncate block">
+                            <span className="text-xs font-mono text-primary font-bold block opacity-70">Website</span>
+                            <span className="text-sm font-bold text-text-muted group-hover:text-primary transition-colors truncate block">
                               {site.name}
                             </span>
                           </div>
@@ -525,7 +525,7 @@ export default function Projects() {
                                 href={project.appStore}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
                               >
                                 <Apple size={14} />
                                 <span>APP STORE</span>
@@ -538,7 +538,7 @@ export default function Projects() {
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
                                 <span>VIEW GITHUB</span>
@@ -550,19 +550,19 @@ export default function Projects() {
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 group ${
                                 expandedProjects[project.title]
                                   ? "bg-primary/15 text-primary border-primary/30 shadow-primary/10"
-                                  : "bg-white/5 hover:bg-white/10 text-text-muted hover:text-white border-white/10 hover:border-white/20"
+                                  : "bg-slate-100/90 dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-primary/15 text-slate-700 dark:text-text-muted hover:text-primary dark:hover:text-primary border-slate-300 dark:border-white/10 hover:border-primary/40 dark:hover:border-primary/40"
                               }`}
                               aria-expanded={!!expandedProjects[project.title]}
                             >
-                              <BookOpen size={14} className={expandedProjects[project.title] ? "text-primary" : "text-text-muted"} />
+                              <BookOpen size={14} className={expandedProjects[project.title] ? "text-primary" : "text-slate-500 dark:text-text-muted group-hover:text-primary transition-colors"} />
                               <span>{expandedProjects[project.title] ? "Hide Case Study" : "Case Study Breakdown"}</span>
                               <motion.span
                                 animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
                                 transition={{ duration: 0.2 }}
-                                className="shrink-0"
+                                className="shrink-0 text-slate-500 dark:text-text-muted group-hover:text-primary transition-colors"
                               >
                                 <ChevronDown size={14} />
                               </motion.span>
@@ -621,7 +621,7 @@ export default function Projects() {
                                       <span className="font-bold font-mono block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">
                                         Measured Impact & Performance:
                                       </span>
-                                      <span className="font-medium text-text-primary leading-normal">{project.metrics}</span>
+                                      <span className="font-medium text-text leading-normal">{project.metrics}</span>
                                     </div>
                                   </div>
                                 )}
