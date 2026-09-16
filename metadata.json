@@ -1,5 +1,6 @@
 {
   "name": "Dinh Hieu - AI Engineer Portfolio",
-  "description": "Portfolio of Dinh Hieu, an AI Engineer specializing in scalable Machine Learning systems.",
-  "requestFramePermissions": []
+  "description": "Dinh Hieu — Full-stack Developer specializing in high-performance web and mobile applications with React, Node.js, and Cloud Infrastructure. Over 6 years of experience, 80+ delivered projects. Explore portfolio case studies and get in touch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

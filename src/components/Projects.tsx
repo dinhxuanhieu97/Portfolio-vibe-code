@@ -34,13 +34,13 @@ export default function Projects() {
   const renderDescription = (desc: string) => {
     if (desc.includes("\n") || desc.includes("•")) {
       return (
-        <div className="space-y-3 mb-6 text-text-muted text-sm md:text-base leading-relaxed">
-          {desc.split("\n").filter(line => line.trim().length > 0).map((line, idx) => {
+        <div className="space-y-2 mb-6 text-text-muted text-sm md:text-base leading-relaxed line-clamp-3 min-h-[4.5rem] md:min-h-[5.25rem] overflow-hidden" title={desc}>
+          {desc.split("\n").filter(line => line.trim().length > 0).slice(0, 3).map((line, idx) => {
             const cleanLine = line.replace(/^[•\s*-]+/, "").trim();
             return (
               <div key={idx} className="flex items-start gap-2.5">
                 <span className="text-primary mt-1.5 shrink-0 select-none text-[8px]">◆</span>
-                <span className="text-text-muted">{cleanLine}</span>
+                <span className="text-text-muted line-clamp-1">{cleanLine}</span>
               </div>
             );
           })}
@@ -48,7 +48,10 @@ export default function Projects() {
       );
     }
     return (
-      <p className="text-text-muted text-sm md:text-base mb-6 leading-relaxed">
+      <p 
+        className="text-text-muted text-sm md:text-base mb-6 leading-relaxed line-clamp-3 min-h-[4.5rem] md:min-h-[5.25rem]"
+        title={desc}
+      >
         {desc}
       </p>
     );
@@ -92,7 +95,7 @@ export default function Projects() {
               />
             )}
             <span className="relative z-10 flex items-center gap-2">
-              <Globe size={16} /> Website & Web App ({projects.websites.length})
+              <Globe size={16} /> Websites & Web Apps ({projects.websites.length})
             </span>
           </button>
           <button 
@@ -111,7 +114,7 @@ export default function Projects() {
               />
             )}
             <span className="relative z-10 flex items-center gap-2">
-              <Smartphone size={16} /> Mobile App ({projects.mobileApps.length})
+              <Smartphone size={16} /> Mobile Apps ({projects.mobileApps.length})
             </span>
           </button>
         </div>
@@ -148,10 +151,10 @@ export default function Projects() {
                           <img
                             src={project.image}
                             alt={project.title}
-                            loading="lazy"
+                            loading={project.loading || "lazy"}
                             decoding="async"
                             width={project.imageWidth || 1200}
-                            height={project.imageHeight || 630}
+                            height={project.imageHeight || 600}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 grayscale-[0.25]"
                           />
@@ -161,11 +164,14 @@ export default function Projects() {
                       <div className="p-7 md:p-8 flex flex-col flex-1">
                         {/* Header & Meta */}
                         <div className="flex justify-between items-start gap-4 mb-4">
-                          <div>
+                          <div className="flex-1 min-w-0">
                             <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
                               {project.role}
                             </span>
-                            <h3 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug">
+                            <h3 
+                              className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug line-clamp-2 min-h-[3.25rem] md:min-h-[4.25rem] flex items-start"
+                              title={project.title}
+                            >
                               {project.title}
                             </h3>
                           </div>
@@ -176,7 +182,7 @@ export default function Projects() {
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem Website"
+                                title="View Website"
                               >
                                 <Globe size={17} />
                               </a>
@@ -187,7 +193,7 @@ export default function Projects() {
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem trên App Store"
+                                title="View on App Store"
                               >
                                 <Apple size={17} />
                               </a>
@@ -198,7 +204,7 @@ export default function Projects() {
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem Source Code (GitHub)"
+                                title="View Source Code (GitHub)"
                               >
                                 <Github size={17} />
                               </a>
@@ -206,14 +212,17 @@ export default function Projects() {
                           </div>
                         </div>
 
-                        <p className="text-primary font-mono text-xs uppercase tracking-wider mb-3 font-bold">
+                        <p 
+                          className="text-primary font-mono text-xs uppercase tracking-wider mb-3 font-bold line-clamp-2 min-h-[2rem] md:min-h-[2.5rem] flex items-center"
+                          title={project.short}
+                        >
                           {project.short}
                         </p>
 
                         {renderDescription(project.description)}
 
                         {/* Action Buttons: Live Website, App Store, GitHub & Case Study Details */}
-                        <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
+                        <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap min-h-[3.25rem]">
                           <div className="flex items-center gap-2.5 flex-wrap">
                             {project.link && (
                               <a
@@ -223,7 +232,7 @@ export default function Projects() {
                                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
                               >
                                 <Globe size={14} />
-                                <span>XEM WEBSITE</span>
+                                <span>VIEW WEBSITE</span>
                                 <ExternalLink size={13} />
                               </a>
                             )}
@@ -249,7 +258,7 @@ export default function Projects() {
                                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
-                                <span>XEM GITHUB</span>
+                                <span>VIEW GITHUB</span>
                                 <ExternalLink size={13} />
                               </a>
                             )}
@@ -258,13 +267,19 @@ export default function Projects() {
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5 ml-auto"
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 ${
+                                expandedProjects[project.title]
+                                  ? "bg-primary/15 text-primary border-primary/30 shadow-primary/10"
+                                  : "bg-white/5 hover:bg-white/10 text-text-muted hover:text-white border-white/10 hover:border-white/20"
+                              }`}
+                              aria-expanded={!!expandedProjects[project.title]}
                             >
-                              <BookOpen size={14} />
-                              <span>{expandedProjects[project.title] ? "Ẩn Case Study" : "Chi tiết Case Study"}</span>
+                              <BookOpen size={14} className={expandedProjects[project.title] ? "text-primary" : "text-text-muted"} />
+                              <span>{expandedProjects[project.title] ? "Hide Case Study" : "Case Study Breakdown"}</span>
                               <motion.span
                                 animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
                                 transition={{ duration: 0.2 }}
+                                className="shrink-0"
                               >
                                 <ChevronDown size={14} />
                               </motion.span>
@@ -281,35 +296,56 @@ export default function Projects() {
                               transition={{ duration: 0.3, ease: "easeInOut" }}
                               className="overflow-hidden text-left mb-4"
                             >
-                              <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
-                                    <div>
-                                      <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
-                                        <AlertCircle size={12} /> The Challenge
-                                      </div>
-                                      <p className="text-text-muted">{project.problem}</p>
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
-                                        <Wrench size={12} /> The Solution
-                                      </div>
-                                      <p className="text-text-muted">{project.solution}</p>
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
-                                        <CheckCircle2 size={12} /> The Outcome
-                                      </div>
-                                      <p className="text-text-muted">{project.result}</p>
-                                    </div>
-                                    {project.metrics && (
-                                      <div className="p-2.5 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
-                                        <TrendingUp size={13} className="shrink-0 mt-0.5" />
-                                        <span>{project.metrics}</span>
-                                      </div>
-                                    )}
+                              <div className="p-4 md:p-5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs leading-relaxed space-y-3 shadow-inner">
+                                <div className="flex items-center justify-between pb-2 border-b border-white/5">
+                                  <div className="flex items-center gap-2">
+                                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                                    <span className="font-heading font-bold text-xs uppercase tracking-wider text-white">
+                                      Technical Architecture & Case Study
+                                    </span>
                                   </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
+                                  <span className="text-[10px] font-mono text-primary/80 uppercase font-semibold bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">Case Study</span>
+                                </div>
+
+                                <div className="rounded-xl p-3 bg-red-500/5 border border-red-500/15">
+                                  <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                    <AlertCircle size={13} className="shrink-0" />
+                                    <span>Technical Challenge</span>
+                                  </div>
+                                  <p className="text-text-muted text-xs leading-relaxed pl-4">{project.problem}</p>
+                                </div>
+
+                                <div className="rounded-xl p-3 bg-primary/5 border border-primary/15">
+                                  <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                    <Wrench size={13} className="shrink-0" />
+                                    <span>Engineered Solution</span>
+                                  </div>
+                                  <p className="text-text-muted text-xs leading-relaxed pl-4">{project.solution}</p>
+                                </div>
+
+                                <div className="rounded-xl p-3 bg-emerald-500/5 border border-emerald-500/15">
+                                  <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                    <CheckCircle2 size={13} className="shrink-0" />
+                                    <span>Delivered Outcome</span>
+                                  </div>
+                                  <p className="text-text-muted text-xs leading-relaxed pl-4">{project.result}</p>
+                                </div>
+
+                                {project.metrics && (
+                                  <div className="p-3 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-xl border border-primary/20 text-primary flex items-start gap-2.5">
+                                    <TrendingUp size={15} className="shrink-0 mt-0.5" />
+                                    <div className="text-xs">
+                                      <span className="font-bold font-mono block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">
+                                        Measured Impact & Performance:
+                                      </span>
+                                      <span className="font-medium text-text-primary leading-normal">{project.metrics}</span>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
 
                         {/* Footer tags and badge flush at the bottom */}
                         <div className="mt-auto pt-5 border-t border-white/5 flex flex-col gap-4">
@@ -327,7 +363,7 @@ export default function Projects() {
                           <div className="flex items-center gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/5">
                             <Activity size={16} className="text-primary animate-pulse shrink-0" />
                             <span className="text-xs text-text-muted font-medium">
-                              Production ready & Scalable architecture
+                              Production-grade & High-scalability Architecture
                             </span>
                           </div>
                         </div>
@@ -340,9 +376,9 @@ export default function Projects() {
                 {projects.otherWebsites && (
                   <div className="mt-24 pt-16 border-t border-white/5">
                     <div className="text-center mb-10">
-                      <h3 className="text-xl md:text-2xl font-bold font-heading mb-3">And Nearly 100 Other Completed Projects</h3>
+                      <h3 className="text-xl md:text-2xl font-bold font-heading mb-3">And Nearly 100 Other Commercial Web Projects Delivered</h3>
                       <p className="text-text-muted text-sm max-w-xl mx-auto">
-                        Successfully delivered customized commercial applications, portals, and integration platforms across multiple industries.
+                        Successfully deployed numerous e-commerce platforms, corporate portals, and customized web solutions across diverse industries.
                       </p>
                     </div>
 
@@ -398,7 +434,7 @@ export default function Projects() {
                           <img
                             src={project.image}
                             alt={project.title}
-                            loading="lazy"
+                            loading={project.loading || "lazy"}
                             decoding="async"
                             width={project.imageWidth || 1000}
                             height={project.imageHeight || 1334}
@@ -411,11 +447,14 @@ export default function Projects() {
                       <div className="p-7 md:p-8 flex flex-col flex-1">
                         {/* Header & Meta */}
                         <div className="flex justify-between items-start gap-4 mb-4">
-                          <div>
+                          <div className="flex-1 min-w-0">
                             <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
                               {project.role}
                             </span>
-                            <h3 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug">
+                            <h3 
+                              className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug line-clamp-2 min-h-[3.25rem] md:min-h-[4.25rem] flex items-start"
+                              title={project.title}
+                            >
                               {project.title}
                             </h3>
                           </div>
@@ -426,7 +465,7 @@ export default function Projects() {
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem Website"
+                                title="View Website"
                               >
                                 <Globe size={17} />
                               </a>
@@ -437,7 +476,7 @@ export default function Projects() {
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem trên App Store"
+                                title="View on App Store"
                               >
                                 <Apple size={17} />
                               </a>
@@ -448,7 +487,7 @@ export default function Projects() {
                                 target="_blank" 
                                 rel="noreferrer" 
                                 className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:text-primary transition-all duration-200"
-                                title="Xem Source Code (GitHub)"
+                                title="View Source Code (GitHub)"
                               >
                                 <Github size={17} />
                               </a>
@@ -456,14 +495,17 @@ export default function Projects() {
                           </div>
                         </div>
 
-                        <p className="text-primary font-mono text-xs uppercase tracking-wider mb-3 font-bold">
+                        <p 
+                          className="text-primary font-mono text-xs uppercase tracking-wider mb-3 font-bold line-clamp-2 min-h-[2rem] md:min-h-[2.5rem] flex items-center"
+                          title={project.short}
+                        >
                           {project.short}
                         </p>
 
                         {renderDescription(project.description)}
 
                         {/* Action Buttons: Live Website, App Store, GitHub & Case Study Details */}
-                        <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
+                        <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap min-h-[3.25rem]">
                           <div className="flex items-center gap-2.5 flex-wrap">
                             {project.link && (
                               <a
@@ -473,7 +515,7 @@ export default function Projects() {
                                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
                               >
                                 <Globe size={14} />
-                                <span>XEM WEBSITE</span>
+                                <span>VIEW WEBSITE</span>
                                 <ExternalLink size={13} />
                               </a>
                             )}
@@ -499,7 +541,7 @@ export default function Projects() {
                                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
-                                <span>XEM GITHUB</span>
+                                <span>VIEW GITHUB</span>
                                 <ExternalLink size={13} />
                               </a>
                             )}
@@ -508,13 +550,19 @@ export default function Projects() {
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className="flex items-center gap-1.5 text-xs font-bold font-heading text-text-muted hover:text-primary transition-colors uppercase tracking-wider cursor-pointer py-1.5 ml-auto"
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 ${
+                                expandedProjects[project.title]
+                                  ? "bg-primary/15 text-primary border-primary/30 shadow-primary/10"
+                                  : "bg-white/5 hover:bg-white/10 text-text-muted hover:text-white border-white/10 hover:border-white/20"
+                              }`}
+                              aria-expanded={!!expandedProjects[project.title]}
                             >
-                              <BookOpen size={14} />
-                              <span>{expandedProjects[project.title] ? "Ẩn Case Study" : "Chi tiết Case Study"}</span>
+                              <BookOpen size={14} className={expandedProjects[project.title] ? "text-primary" : "text-text-muted"} />
+                              <span>{expandedProjects[project.title] ? "Hide Case Study" : "Case Study Breakdown"}</span>
                               <motion.span
                                 animate={{ rotate: expandedProjects[project.title] ? 180 : 0 }}
                                 transition={{ duration: 0.2 }}
+                                className="shrink-0"
                               >
                                 <ChevronDown size={14} />
                               </motion.span>
@@ -531,35 +579,56 @@ export default function Projects() {
                               transition={{ duration: 0.3, ease: "easeInOut" }}
                               className="overflow-hidden text-left mb-4"
                             >
-                              <div className="space-y-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs leading-relaxed">
-                                    <div>
-                                      <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
-                                        <AlertCircle size={12} /> The Challenge
-                                      </div>
-                                      <p className="text-text-muted">{project.problem}</p>
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
-                                        <Wrench size={12} /> The Solution
-                                      </div>
-                                      <p className="text-text-muted">{project.solution}</p>
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[10px]">
-                                        <CheckCircle2 size={12} /> The Outcome
-                                      </div>
-                                      <p className="text-text-muted">{project.result}</p>
-                                    </div>
-                                    {project.metrics && (
-                                      <div className="p-2.5 bg-primary/5 rounded-xl border border-primary/10 font-mono text-[10px] text-primary flex items-start gap-2 mt-2">
-                                        <TrendingUp size={13} className="shrink-0 mt-0.5" />
-                                        <span>{project.metrics}</span>
-                                      </div>
-                                    )}
+                              <div className="p-4 md:p-5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs leading-relaxed space-y-3 shadow-inner">
+                                <div className="flex items-center justify-between pb-2 border-b border-white/5">
+                                  <div className="flex items-center gap-2">
+                                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                                    <span className="font-heading font-bold text-xs uppercase tracking-wider text-white">
+                                      Technical Architecture & Case Study
+                                    </span>
                                   </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
+                                  <span className="text-[10px] font-mono text-primary/80 uppercase font-semibold bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">Case Study</span>
+                                </div>
+
+                                <div className="rounded-xl p-3 bg-red-500/5 border border-red-500/15">
+                                  <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                    <AlertCircle size={13} className="shrink-0" />
+                                    <span>Technical Challenge</span>
+                                  </div>
+                                  <p className="text-text-muted text-xs leading-relaxed pl-4">{project.problem}</p>
+                                </div>
+
+                                <div className="rounded-xl p-3 bg-primary/5 border border-primary/15">
+                                  <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                    <Wrench size={13} className="shrink-0" />
+                                    <span>Engineered Solution</span>
+                                  </div>
+                                  <p className="text-text-muted text-xs leading-relaxed pl-4">{project.solution}</p>
+                                </div>
+
+                                <div className="rounded-xl p-3 bg-emerald-500/5 border border-emerald-500/15">
+                                  <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                    <CheckCircle2 size={13} className="shrink-0" />
+                                    <span>Delivered Outcome</span>
+                                  </div>
+                                  <p className="text-text-muted text-xs leading-relaxed pl-4">{project.result}</p>
+                                </div>
+
+                                {project.metrics && (
+                                  <div className="p-3 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-xl border border-primary/20 text-primary flex items-start gap-2.5">
+                                    <TrendingUp size={15} className="shrink-0 mt-0.5" />
+                                    <div className="text-xs">
+                                      <span className="font-bold font-mono block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">
+                                        Measured Impact & Performance:
+                                      </span>
+                                      <span className="font-medium text-text-primary leading-normal">{project.metrics}</span>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
 
                         {/* Footer tags and badge flush at the bottom */}
                         <div className="mt-auto pt-5 border-t border-white/5 flex flex-col gap-4">
@@ -577,7 +646,7 @@ export default function Projects() {
                           <div className="flex items-center gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/5">
                             <Activity size={16} className="text-primary animate-pulse shrink-0" />
                             <span className="text-xs text-text-muted font-medium">
-                              Production ready & Scalable architecture
+                              Production-grade & High-scalability Architecture
                             </span>
                           </div>
                         </div>

@@ -18,14 +18,14 @@ export default function TechStack() {
 
   const getCategoryIcon = (name: string) => {
     const norm = name.toLowerCase();
-    if (norm.includes("ai") || norm.includes("artificial")) return <Sparkles size={24} />;
-    if (norm.includes("language") || norm.includes("framework")) return <Code2 size={24} />;
-    if (norm.includes("cms") || norm.includes("commerce") || norm.includes("shop")) return <ShoppingBag size={24} />;
-    if (norm.includes("database") || norm.includes("api")) return <Database size={24} />;
-    if (norm.includes("cloud") || norm.includes("devops")) return <Cloud size={24} />;
-    if (norm.includes("tool") || norm.includes("bundle")) return <Wrench size={24} />;
-    if (norm.includes("competency") || norm.includes("core")) return <Layers size={24} />;
-    if (norm.includes("soft") || norm.includes("skill")) return <Users size={24} />;
+    if (norm.includes("ai") || norm.includes("artificial") || norm.includes("trí tuệ nhân tạo")) return <Sparkles size={24} />;
+    if (norm.includes("language") || norm.includes("framework") || norm.includes("ngôn ngữ") || norm.includes("giao diện")) return <Code2 size={24} />;
+    if (norm.includes("cms") || norm.includes("commerce") || norm.includes("shop") || norm.includes("thương mại")) return <ShoppingBag size={24} />;
+    if (norm.includes("database") || norm.includes("api") || norm.includes("dữ liệu")) return <Database size={24} />;
+    if (norm.includes("cloud") || norm.includes("devops") || norm.includes("đám mây")) return <Cloud size={24} />;
+    if (norm.includes("tool") || norm.includes("bundle") || norm.includes("công cụ")) return <Wrench size={24} />;
+    if (norm.includes("competency") || norm.includes("core") || norm.includes("chuyên môn") || norm.includes("cốt lõi")) return <Layers size={24} />;
+    if (norm.includes("soft") || norm.includes("skill") || norm.includes("mềm")) return <Users size={24} />;
     return <Cpu size={24} />;
   };
 

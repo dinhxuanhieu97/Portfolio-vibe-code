@@ -11,8 +11,8 @@ export default function Hero() {
   useEffect(() => {
     const phrases = [
       " build modern websites.",
-      " build scalable web and mobile applications.",
-      " help startups and growing businesses grow online."
+      " engineer scalable web & mobile apps.",
+      " help startups & growing businesses scale online."
     ];
     let phraseIndex = 0;
     let charIndex = 0;
@@ -94,7 +94,7 @@ export default function Hero() {
           >
             {/* Ghost text to reserve space perfectly */}
             <span className="opacity-0 pointer-events-none select-none" aria-hidden="true">
-              I help startups and growing businesses grow online.
+              I help startups & growing businesses scale online.
             </span>
             
             {/* Animated text overlay */}

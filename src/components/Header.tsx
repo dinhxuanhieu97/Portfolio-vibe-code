@@ -5,6 +5,7 @@ import { portfolioData } from "../data/portfolio";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState("dark");
 
@@ -17,10 +18,27 @@ export default function Header() {
       document.documentElement.classList.remove("dark");
     }
 
+    let prevScrollY = window.scrollY;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 50);
+
+      // Always show near the top
+      if (currentScrollY < 60) {
+        setIsVisible(true);
+      } else if (currentScrollY > prevScrollY && currentScrollY - prevScrollY > 8) {
+        // Scrolling DOWN -> Hide header to expand viewing area
+        setIsVisible(false);
+      } else if (prevScrollY - currentScrollY > 8) {
+        // Scrolling UP -> Reveal header
+        setIsVisible(true);
+      }
+
+      prevScrollY = currentScrollY;
     };
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -37,10 +55,13 @@ export default function Header() {
 
   return (
     <motion.header
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed left-0 right-0 z-[100] transition-all duration-300 flex justify-center ${
+      initial={{ y: -60, opacity: 0 }}
+      animate={{
+        y: !isVisible && !isMobileMenuOpen ? -110 : 0,
+        opacity: !isVisible && !isMobileMenuOpen ? 0 : 1,
+      }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed left-0 right-0 z-[100] transition-[top] duration-300 flex justify-center ${
         isScrolled ? "top-4" : "top-0"
       }`}
     >
@@ -85,7 +106,7 @@ export default function Header() {
           <button
             onClick={toggleTheme}
             className="hover:text-primary transition-all p-1.5 lg:p-2 rounded-full hover:bg-white/5"
-            aria-label="Toggle theme"
+            aria-label="Toggle light/dark theme"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -95,6 +116,7 @@ export default function Header() {
             target="_blank"
             rel="noreferrer"
             className="hover:text-primary transition-colors hidden lg:block"
+            title="GitHub"
           >
             <Github size={18} />
           </a>
@@ -103,12 +125,14 @@ export default function Header() {
             target="_blank"
             rel="noreferrer"
             className="hover:text-primary transition-colors hidden lg:block"
+            title="LinkedIn"
           >
             <Linkedin size={18} />
           </a>
           <a
             href="mailto:dxhieu97@gmail.com"
             className="hover:text-primary transition-colors hidden lg:block"
+            title="Send Email"
           >
             <Mail size={18} />
           </a>
@@ -121,14 +145,14 @@ export default function Header() {
               <button
                 onClick={toggleTheme}
                 className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
-                aria-label="Toggle theme"
+                aria-label="Toggle light/dark theme"
               >
                 {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <button
                 className="relative text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
                 onClick={() => setIsMobileMenuOpen(true)}
-                aria-label="Toggle menu"
+                aria-label="Open navigation menu"
               >
                 <Menu size={24} />
               </button>
@@ -181,7 +205,7 @@ export default function Header() {
                   <button
                     onClick={toggleTheme}
                     className="text-text-muted hover:text-primary transition-all p-2 rounded-full hover:bg-white/5"
-                    aria-label="Toggle theme"
+                    aria-label="Toggle light/dark theme"
                   >
                     {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
                   </button>
@@ -232,7 +256,7 @@ export default function Header() {
                   <a href="https://wa.me/84345995727" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="Chat on WhatsApp">
                     <MessagesSquare size={24} />
                   </a>
-                  <a href="mailto:dxhieu97@gmail.com" className="hover:text-primary transition-colors" title="Email">
+                  <a href="mailto:dxhieu97@gmail.com" className="hover:text-primary transition-colors" title="Send Email">
                     <Mail size={24} />
                   </a>
                 </motion.div>

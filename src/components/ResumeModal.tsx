@@ -48,6 +48,8 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean; onCl
                     alt="Dinh Hieu Logo"
                     width={56}
                     height={56}
+                    loading="lazy"
+                    decoding="async"
                     className="w-14 h-14 object-contain rounded-xl shadow-sm border border-[var(--color-border)] bg-[var(--color-bg)] p-1 shrink-0"
                   />
                   <div>

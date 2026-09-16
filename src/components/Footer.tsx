@@ -17,6 +17,8 @@ export default function Footer() {
               alt="Dinh Hieu Logo"
               width={28}
               height={28}
+              loading="lazy"
+              decoding="async"
               className="w-7 h-7 object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
             />
             <span className="gradient-text font-bold">

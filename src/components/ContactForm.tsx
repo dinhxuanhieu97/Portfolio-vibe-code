@@ -165,12 +165,12 @@ export default function ContactForm() {
     
     if (cleanDigits) {
       if (!validateVNPhonePrefix(cleanDigits)) {
-        setPhoneError("Invalid Vietnamese phone number format (e.g. 0901234567, +84399...)");
+        setPhoneError("Invalid phone number format (e.g., 0901234567, +84 399...)");
       } else {
         const isLongEnough = cleanDigits.startsWith("84") ? cleanDigits.length === 11 : cleanDigits.length === 10;
         if (isLongEnough) {
           if (!validateVNPhone(formatted)) {
-            setPhoneError("Invalid Vietnamese phone number format");
+            setPhoneError("Please enter a valid phone number");
           } else {
             setPhoneError("");
           }
@@ -188,7 +188,7 @@ export default function ContactForm() {
     setErrorMessage("");
 
     if (phone && !validateVNPhone(phone)) {
-      setPhoneError("Please enter a valid Vietnamese phone number before submitting.");
+      setPhoneError("Please enter a valid phone number before submitting.");
       return;
     }
 
@@ -273,7 +273,7 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold mb-2 gradient-text font-sans relative z-10">Message Sent!</h3>
         <p className="text-text-muted leading-relaxed max-w-sm relative z-10">
-          Thank you! Your message has been sent directly to my inbox. I will get back to you as soon as possible.
+          Thank you! Your message has been received. I will get back to you as soon as possible.
         </p>
         <motion.button
           whileHover={{ scale: 1.05 }}
@@ -281,7 +281,7 @@ export default function ContactForm() {
           onClick={handleReset}
           className="relative z-10 px-6 py-3 bg-primary text-white hover:bg-primary/90 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer shadow-lg shadow-primary/20"
         >
-          Send another message
+          Send Another Message
         </motion.button>
       </div>
     );
@@ -302,8 +302,8 @@ export default function ContactForm() {
           name="name" 
           required 
           autoComplete="name"
-          placeholder="Enter your full name"
-          onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity("Please enter your full name.")}
+          placeholder="Your full name"
+          onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity("Please enter your name.")}
           onInput={(e) => (e.target as HTMLInputElement).setCustomValidity("")}
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
         />
@@ -315,7 +315,7 @@ export default function ContactForm() {
           type="email" 
           required 
           autoComplete="email"
-          placeholder="username@gmail.com"
+          placeholder="you@example.com"
           onInvalid={(e) => {
             const target = e.target as HTMLInputElement;
             if (target.validity.valueMissing) {
@@ -338,7 +338,7 @@ export default function ContactForm() {
           autoComplete="tel"
           value={phone}
           onChange={handlePhoneChange}
-          placeholder="Enter phone number"
+          placeholder="Your phone number"
           className={`w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border outline-none transition-all placeholder:text-text-muted/30 ${
             phoneError ? "border-red-500/50 focus:border-red-500" : "border-white/10 focus:border-primary"
           }`} 
@@ -350,12 +350,12 @@ export default function ContactForm() {
         )}
       </motion.div>
       <motion.div variants={itemVariants}>
-        <label className="block text-sm font-medium text-text-muted mb-2">Message *</label>
+        <label className="block text-sm font-medium text-text-muted mb-2">Your Message *</label>
         <textarea 
           name="message" 
           required 
           rows={4} 
-          placeholder="Enter your message..."
+          placeholder="Tell me about your project or inquiry..."
           onInvalid={(e) => (e.target as HTMLTextAreaElement).setCustomValidity("Please enter your message.")}
           onInput={(e) => (e.target as HTMLTextAreaElement).setCustomValidity("")}
           className="w-full px-4 py-3.5 md:py-3 min-h-[48px] rounded-lg bg-bg/50 border border-white/10 focus:border-primary outline-none transition-all placeholder:text-text-muted/30" 
@@ -377,7 +377,7 @@ export default function ContactForm() {
         <motion.div variants={itemVariants} className="p-4 bg-red-950/20 border border-red-500/20 rounded-lg text-red-400 text-sm flex gap-2 items-start">
           <AlertTriangle size={16} className="shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold mb-0.5">Error sending message</p>
+            <p className="font-semibold mb-0.5">Error Sending Message</p>
             <p className="opacity-90">{errorMessage}</p>
           </div>
         </motion.div>

@@ -7,48 +7,55 @@ import ContactForm from "./ContactForm";
 export default function Contact() {
   const { contact } = portfolioData;
 
-  const linkMapping = {
-    "Contact Me": {
+  const linkMapping: Record<string, {
+    icon: any;
+    title: string;
+    desc: string;
+    colorClass: string;
+    iconBg: string;
+    actionText: string;
+  }> = {
+    "Direct Call": {
       icon: Phone,
-      title: "Call Direct",
+      title: "Direct Phone",
       desc: "0345 995 727",
       colorClass: "hover:text-primary hover:border-primary/40 hover:shadow-primary/5",
       iconBg: "bg-primary/10 text-primary border border-primary/20",
-      actionText: "Call now"
+      actionText: "Call Now"
     },
-    "Send an Email": {
+    "Email Me": {
       icon: Mail,
-      title: "Send Email",
+      title: "Email Address",
       desc: "dxhieu97@gmail.com",
       colorClass: "hover:text-rose-400 hover:border-rose-500/40 hover:shadow-rose-500/5",
       iconBg: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
-      actionText: "Email me"
+      actionText: "Send Mail"
     },
-    "Chat on Zalo": {
+    "Zalo Chat": {
       icon: Send,
-      title: "Zalo Chat",
+      title: "Zalo Message",
       desc: "0345 995 727",
       colorClass: "hover:text-blue-400 hover:border-blue-500/40 hover:shadow-blue-500/5",
       iconBg: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
       actionText: "Open Zalo"
     },
-    "Chat on WhatsApp": {
+    "WhatsApp": {
       icon: MessagesSquare,
       title: "WhatsApp",
       desc: "+84 345 995 727",
       colorClass: "hover:text-emerald-400 hover:border-emerald-500/40 hover:shadow-emerald-500/5",
       iconBg: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
-      actionText: "Message"
+      actionText: "Chat Now"
     },
-    "View GitHub": {
+    "GitHub Profile": {
       icon: Github,
       title: "GitHub Profile",
       desc: "dinhxuanhieu97",
       colorClass: "hover:text-white hover:border-white/40 hover:shadow-white/5",
       iconBg: "bg-white/10 text-white border border-white/20",
-      actionText: "View works"
+      actionText: "View Code"
     },
-    "Connect on LinkedIn": {
+    "LinkedIn": {
       icon: Linkedin,
       title: "LinkedIn",
       desc: "hieudinh-dev",
@@ -59,11 +66,11 @@ export default function Contact() {
   };
 
   const directLinks = contact.links.filter(
-    (l) => l.name === "Contact Me" || l.name === "Send an Email"
+    (l) => l.name === "Direct Call" || l.name === "Email Me"
   );
   
   const socialLinks = contact.links.filter(
-    (l) => l.name !== "Contact Me" && l.name !== "Send an Email"
+    (l) => l.name !== "Direct Call" && l.name !== "Email Me"
   );
 
   return (
@@ -93,7 +100,7 @@ export default function Contact() {
             <div className="relative z-10">
               <h3 className="text-xl md:text-2xl font-bold mb-2">Send a Message</h3>
               <p className="text-sm text-text-muted mb-6">
-                Fill out the form below and I will get back to you within 24 hours.
+                Fill out the form below and I'll get back to you within 24 hours.
               </p>
               <ContactForm />
             </div>
@@ -104,19 +111,19 @@ export default function Contact() {
             {/* Direct Contact Cards */}
             <div className="flex flex-col gap-4">
               <h3 className="text-xs font-mono text-text-muted/60 uppercase tracking-widest font-semibold px-1">
-                Direct Channels
+                Direct Contact Channels
               </h3>
               <div className="flex flex-col gap-4">
                 {directLinks.map((link, index) => {
-                  const config = linkMapping[link.name as keyof typeof linkMapping];
+                  const config = linkMapping[link.name];
                   if (!config) return null;
                   const Icon = config.icon;
                   return (
                     <motion.a
                       key={index}
                       href={link.href}
-                      target={link.name === "Send an Email" ? undefined : "_blank"}
-                      rel={link.name === "Send an Email" ? undefined : "noreferrer"}
+                      target={link.name === "Email Me" ? undefined : "_blank"}
+                      rel={link.name === "Email Me" ? undefined : "noreferrer"}
                       whileHover={{ y: -3, scale: 1.01 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                       className={`group flex items-center gap-4 p-4 rounded-2xl glass-panel border border-white/5 hover:bg-white/[0.01] transition-all shadow-md ${config.colorClass}`}
@@ -145,11 +152,11 @@ export default function Contact() {
             {/* Social & Messaging Grid */}
             <div className="flex flex-col gap-4">
               <h3 className="text-xs font-mono text-text-muted/60 uppercase tracking-widest font-semibold px-1">
-                Instant Messaging & Socials
+                Social & Messaging
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {socialLinks.map((link, index) => {
-                  const config = linkMapping[link.name as keyof typeof linkMapping];
+                  const config = linkMapping[link.name];
                   if (!config) return null;
                   const Icon = config.icon;
                   return (
