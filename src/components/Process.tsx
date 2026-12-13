@@ -10,7 +10,7 @@ export default function Process() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{process.label}</span>
-          <h2 className="text-3xl md:text-5xl font-bold">{process.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading">{process.title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -27,13 +27,13 @@ export default function Process() {
                 0{index + 1}
               </div>
               <div className="relative z-10 pl-4">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-4">
+                <h3 className="text-xl font-bold font-heading mb-4 flex items-center gap-4">
                   <span className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center text-xs font-bold border border-primary/20">
                     {index + 1}
                   </span>
                   {step.title}
                 </h3>
-                <p className="text-text-muted leading-relaxed text-sm">
+                <p className="text-text-muted leading-relaxed text-sm text-pretty">
                   {step.description}
                 </p>
               </div>

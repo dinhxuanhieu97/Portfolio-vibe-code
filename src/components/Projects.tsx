@@ -58,7 +58,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-14 md:py-20 lg:py-28 px-6 relative bg-bg overflow-hidden">
+    <section id="projects" className="py-12 md:py-16 lg:py-24 px-6 relative bg-bg overflow-hidden">
       {/* Background patterns */}
       <div className="hidden md:block absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
       
@@ -68,11 +68,11 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col items-center mb-10 md:mb-14 text-center"
+          className="flex flex-col items-center mb-10 md:mb-16 text-center"
         >
           <span className="section-label">{projects.label}</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold font-heading">{projects.title}</h2>
-          <p className="text-text-muted mt-4 md:mt-6 max-w-2xl text-base md:text-lg">
+          <h2 className="text-3xl md:text-5xl font-bold font-heading">{projects.title}</h2>
+          <p className="text-text-muted mt-4 md:mt-6 max-w-2xl text-base md:text-lg text-pretty">
             {projects.intro}
           </p>
         </motion.div>
@@ -165,7 +165,7 @@ export default function Projects() {
                         {/* Header & Meta */}
                         <div className="flex justify-between items-start gap-4 mb-4">
                           <div className="flex-1 min-w-0">
-                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
+                            <span className="text-xs font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
                               {project.role}
                             </span>
                             <h3 
@@ -232,7 +232,7 @@ export default function Projects() {
                                 className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
                               >
                                 <Globe size={14} />
-                                <span><span className="hidden sm:inline">VIEW </span>WEBSITE</span>
+                                <span><span className="hidden lg:inline">VIEW </span>WEBSITE</span>
                                 <ExternalLink size={13} className="hidden sm:block" />
                               </a>
                             )}
@@ -242,7 +242,7 @@ export default function Projects() {
                                 href={project.appStore}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/20 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
                               >
                                 <Apple size={14} />
                                 <span>APP STORE</span>
@@ -255,10 +255,10 @@ export default function Projects() {
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
-                                <span><span className="hidden sm:inline">VIEW </span>GITHUB</span>
+                                <span><span className="hidden lg:inline">VIEW </span>GITHUB</span>
                                 <ExternalLink size={13} className="hidden sm:block" />
                               </a>
                             )}
@@ -304,11 +304,11 @@ export default function Projects() {
                                       Technical Architecture & Case Study
                                     </span>
                                   </div>
-                                  <span className="text-[10px] font-mono text-primary/80 uppercase font-semibold bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">Case Study</span>
+                                  <span className="text-xs font-mono text-primary/80 uppercase font-semibold bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">Case Study</span>
                                 </div>
 
                                 <div className="rounded-xl p-3 bg-red-500/5 border border-red-500/15">
-                                  <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                  <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-xs">
                                     <AlertCircle size={13} className="shrink-0" />
                                     <span>Technical Challenge</span>
                                   </div>
@@ -316,7 +316,7 @@ export default function Projects() {
                                 </div>
 
                                 <div className="rounded-xl p-3 bg-primary/5 border border-primary/15">
-                                  <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                  <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-xs">
                                     <Wrench size={13} className="shrink-0" />
                                     <span>Engineered Solution</span>
                                   </div>
@@ -324,7 +324,7 @@ export default function Projects() {
                                 </div>
 
                                 <div className="rounded-xl p-3 bg-emerald-500/5 border border-emerald-500/15">
-                                  <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                  <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-xs">
                                     <CheckCircle2 size={13} className="shrink-0" />
                                     <span>Delivered Outcome</span>
                                   </div>
@@ -335,7 +335,7 @@ export default function Projects() {
                                   <div className="p-3 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-xl border border-primary/20 text-primary flex items-start gap-2.5">
                                     <TrendingUp size={15} className="shrink-0 mt-0.5" />
                                     <div className="text-xs">
-                                      <span className="font-bold font-mono block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">
+                                      <span className="font-bold font-mono block text-xs uppercase tracking-wider opacity-80 mb-0.5">
                                         Measured Impact & Performance:
                                       </span>
                                       <span className="font-medium text-text leading-normal">{project.metrics}</span>
@@ -353,7 +353,7 @@ export default function Projects() {
                             {project.tags.map((tag, i) => (
                               <span
                                 key={i}
-                                className="px-2.5 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
+                                className="px-2.5 py-1 text-xs uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
                               >
                                 {tag}
                               </span>
@@ -392,9 +392,9 @@ export default function Projects() {
                           whileHover={{ y: -4, scale: 1.02 }}
                           className="glass-panel relative flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 hover:border-primary/40 dark:hover:border-primary/40 shadow-md hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 text-left group overflow-hidden"
                         >
-                          <div className="truncate pr-2">
+                          <div className="min-w-0 pr-2">
                             <span className="text-xs font-mono text-primary font-bold block opacity-70">Website</span>
-                            <span className="text-sm font-bold text-text-muted group-hover:text-primary transition-colors truncate block">
+                            <span className="text-sm font-bold text-text-muted group-hover:text-primary transition-colors break-words block leading-snug">
                               {site.name}
                             </span>
                           </div>
@@ -448,7 +448,7 @@ export default function Projects() {
                         {/* Header & Meta */}
                         <div className="flex justify-between items-start gap-4 mb-4">
                           <div className="flex-1 min-w-0">
-                            <span className="text-[10px] font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
+                            <span className="text-xs font-mono font-bold tracking-widest text-primary/80 uppercase bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 mb-2.5 inline-block">
                               {project.role}
                             </span>
                             <h3 
@@ -515,7 +515,7 @@ export default function Projects() {
                                 className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
                               >
                                 <Globe size={14} />
-                                <span><span className="hidden sm:inline">VIEW </span>WEBSITE</span>
+                                <span><span className="hidden lg:inline">VIEW </span>WEBSITE</span>
                                 <ExternalLink size={13} className="hidden sm:block" />
                               </a>
                             )}
@@ -525,7 +525,7 @@ export default function Projects() {
                                 href={project.appStore}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/20 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
                               >
                                 <Apple size={14} />
                                 <span>APP STORE</span>
@@ -538,10 +538,10 @@ export default function Projects() {
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                                className="inline-flex flex-1 sm:flex-none whitespace-nowrap justify-center items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
-                                <span><span className="hidden sm:inline">VIEW </span>GITHUB</span>
+                                <span><span className="hidden lg:inline">VIEW </span>GITHUB</span>
                                 <ExternalLink size={13} className="hidden sm:block" />
                               </a>
                             )}
@@ -587,11 +587,11 @@ export default function Projects() {
                                       Technical Architecture & Case Study
                                     </span>
                                   </div>
-                                  <span className="text-[10px] font-mono text-primary/80 uppercase font-semibold bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">Case Study</span>
+                                  <span className="text-xs font-mono text-primary/80 uppercase font-semibold bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">Case Study</span>
                                 </div>
 
                                 <div className="rounded-xl p-3 bg-red-500/5 border border-red-500/15">
-                                  <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                  <div className="flex items-center gap-1.5 text-red-400 font-bold uppercase tracking-wider mb-1 font-heading text-xs">
                                     <AlertCircle size={13} className="shrink-0" />
                                     <span>Technical Challenge</span>
                                   </div>
@@ -599,7 +599,7 @@ export default function Projects() {
                                 </div>
 
                                 <div className="rounded-xl p-3 bg-primary/5 border border-primary/15">
-                                  <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                  <div className="flex items-center gap-1.5 text-primary font-bold uppercase tracking-wider mb-1 font-heading text-xs">
                                     <Wrench size={13} className="shrink-0" />
                                     <span>Engineered Solution</span>
                                   </div>
@@ -607,7 +607,7 @@ export default function Projects() {
                                 </div>
 
                                 <div className="rounded-xl p-3 bg-emerald-500/5 border border-emerald-500/15">
-                                  <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-[11px]">
+                                  <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider mb-1 font-heading text-xs">
                                     <CheckCircle2 size={13} className="shrink-0" />
                                     <span>Delivered Outcome</span>
                                   </div>
@@ -618,7 +618,7 @@ export default function Projects() {
                                   <div className="p-3 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-xl border border-primary/20 text-primary flex items-start gap-2.5">
                                     <TrendingUp size={15} className="shrink-0 mt-0.5" />
                                     <div className="text-xs">
-                                      <span className="font-bold font-mono block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">
+                                      <span className="font-bold font-mono block text-xs uppercase tracking-wider opacity-80 mb-0.5">
                                         Measured Impact & Performance:
                                       </span>
                                       <span className="font-medium text-text leading-normal">{project.metrics}</span>
@@ -636,7 +636,7 @@ export default function Projects() {
                             {project.tags.map((tag, i) => (
                               <span
                                 key={i}
-                                className="px-2.5 py-1 text-[10px] uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
+                                className="px-2.5 py-1 text-xs uppercase font-bold bg-white/5 text-text-muted border border-white/5 rounded-full"
                               >
                                 {tag}
                               </span>
@@ -664,7 +664,7 @@ export default function Projects() {
             href="https://github.com/dinhxuanhieu97?tab=repositories" 
             target="_blank" 
             rel="noreferrer" 
-            className="btn-secondary inline-flex items-center gap-2.5 cursor-pointer group hover:border-primary/40 hover:text-primary transition-all duration-300"
+            className="btn-secondary inline-flex items-center gap-2.5 whitespace-nowrap max-w-full cursor-pointer group hover:border-primary/40 hover:text-primary transition-all duration-300"
           >
             <Github size={18} className="text-primary transition-transform group-hover:scale-110" />
             <span>{projects.button}</span>

@@ -33,7 +33,7 @@ export default function Footer() {
             <a
               key={item.href}
               href={item.href}
-              className="text-xs font-mono uppercase tracking-widest text-text-muted hover:text-primary transition-colors"
+              className="py-2 text-xs font-mono uppercase tracking-widest text-text-muted hover:text-primary transition-colors"
             >
               {item.name}
             </a>

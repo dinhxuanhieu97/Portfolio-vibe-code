@@ -47,13 +47,13 @@ export default function TechStack() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="glass-panel p-8 hover:bg-white/5 transition-colors group relative flex flex-col h-full rounded-2xl border border-white/5"
+              className="glass-panel p-8 hover:bg-white/5 transition-colors group relative flex flex-col h-full rounded-3xl border border-slate-200/80 dark:border-white/10"
             >
               <div className="flex items-center gap-4 mb-6">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:scale-110 transition-transform">
                   {getCategoryIcon(cat.name)}
                 </div>
-                <h3 className="text-lg font-bold font-heading">{cat.name}</h3>
+                <h3 className="text-xl font-bold font-heading">{cat.name}</h3>
               </div>
               <p className="text-text-muted leading-relaxed font-medium text-sm">
                 {cat.tools}

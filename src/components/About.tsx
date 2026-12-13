@@ -6,7 +6,7 @@ export default function About() {
   const { about } = portfolioData;
 
   return (
-    <section id="about" className="py-12 md:py-16 lg:py-24 px-6 relative bg-surface/10">
+    <section id="about" className="py-12 md:py-16 lg:py-24 px-6 relative bg-surface/10 overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -35,9 +35,9 @@ export default function About() {
           viewport={{ once: true }}
         >
           <span className="section-label">{about.label}</span>
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 md:mb-8">{about.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading mb-6 md:mb-8">{about.title}</h2>
           
-          <div className="space-y-4 md:space-y-6 text-text-muted leading-relaxed text-base md:text-lg">
+          <div className="space-y-4 md:space-y-6 text-text-muted leading-relaxed text-base md:text-lg text-pretty">
             {about.paragraphs.map((p, index) => (
               <p key={index}>{p}</p>
             ))}

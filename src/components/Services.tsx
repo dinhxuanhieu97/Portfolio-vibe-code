@@ -13,7 +13,7 @@ export default function Services() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{services.label}</span>
-          <h2 className="text-3xl md:text-5xl font-bold">{services.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading">{services.title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -43,7 +43,7 @@ export default function Services() {
                     {service.title}
                   </h3>
                 </div>
-                <p className="text-text-muted leading-relaxed text-sm relative z-10">
+                <p className="text-text-muted leading-relaxed text-sm relative z-10 text-pretty">
                   {service.description}
                 </p>
               </motion.div>

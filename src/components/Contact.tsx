@@ -82,13 +82,13 @@ export default function Contact() {
       <div className="hidden md:block absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="hidden md:block absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{contact.label}</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 font-heading">
             {contact.title}
           </h2>
-          <p className="text-base md:text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg text-text-muted max-w-2xl mx-auto leading-relaxed text-pretty">
             {contact.mainText}
           </p>
         </div>
@@ -126,13 +126,13 @@ export default function Contact() {
                       rel={link.name === "Email Me" ? undefined : "noreferrer"}
                       whileHover={{ y: -3, scale: 1.01 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className={`group flex items-center gap-4 p-4 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:bg-slate-100/50 dark:hover:bg-white/[0.01] transition-all shadow-md ${config.colorClass}`}
+                      className={`group flex items-center gap-4 p-4 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:bg-slate-100/80 dark:hover:bg-white/[0.05] transition-all shadow-md ${config.colorClass}`}
                     >
                       <div className={`p-3 rounded-xl transition-all group-hover:scale-110 ${config.iconBg}`}>
                         <Icon size={20} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-0.5">
+                        <div className="text-xs font-mono text-text-muted uppercase tracking-wider mb-0.5">
                           {config.title}
                         </div>
                         <div className="text-base font-semibold truncate text-text group-hover:text-current transition-colors">
@@ -167,7 +167,7 @@ export default function Contact() {
                       rel="noreferrer"
                       whileHover={{ y: -3, scale: 1.02 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className={`group flex flex-col justify-between p-4 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:bg-slate-100/50 dark:hover:bg-white/[0.01] transition-all shadow-md min-h-[116px] ${config.colorClass}`}
+                      className={`group flex flex-col justify-between p-4 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:bg-slate-100/80 dark:hover:bg-white/[0.05] transition-all shadow-md min-h-[116px] ${config.colorClass}`}
                     >
                       <div className="flex items-center justify-between">
                         <div className={`p-2.5 rounded-xl transition-all group-hover:scale-110 ${config.iconBg}`}>
@@ -176,7 +176,7 @@ export default function Contact() {
                         <ExternalLink size={12} className="text-text-muted/40 group-hover:text-current transition-colors" />
                       </div>
                       <div className="mt-3">
-                        <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-0.5">
+                        <div className="text-xs font-mono text-text-muted uppercase tracking-wider mb-0.5">
                           {config.title}
                         </div>
                         <div className="text-sm font-semibold truncate text-text group-hover:text-current transition-colors">

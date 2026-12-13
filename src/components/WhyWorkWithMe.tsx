@@ -15,7 +15,7 @@ export default function WhyWorkWithMe() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10 md:mb-16">
           <span className="section-label">{whyWorkWithMe.label}</span>
-          <h2 className="text-3xl md:text-5xl font-bold">{whyWorkWithMe.title}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading">{whyWorkWithMe.title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -28,14 +28,14 @@ export default function WhyWorkWithMe() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="glass-panel p-10 flex flex-col md:flex-row gap-8 items-start hover:bg-white/5 transition-colors group"
+                className="glass-panel p-8 flex flex-col md:flex-row gap-8 items-start hover:bg-white/5 transition-colors group"
               >
                 <div className="w-16 h-16 rounded-2xl bg-surface border border-white/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                   <Icon size={32} />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold mb-4">{card.title}</h3>
-                  <p className="text-text-muted leading-relaxed">
+                  <h3 className="text-xl font-bold font-heading mb-4">{card.title}</h3>
+                  <p className="text-text-muted leading-relaxed text-pretty">
                     {card.description}
                   </p>
                 </div>
