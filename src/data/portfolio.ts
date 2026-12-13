@@ -80,22 +80,6 @@ export const portfolioData = {
         metrics: "Sub-second listing query response times achieved via optimized MySQL indexing and caching layers."
       },
       {
-        title: "WayJet – Multilingual AI Assistant Platform",
-        short: "Smart communication, instant translation, and multilingual AI assistant platform.",
-        description: "A product-focused web platform enabling seamless cross-border and cross-cultural communication powered by LLM-backed chat capabilities, real-time contextual translation, and digital assistant features.",
-        tags: ["React", "TypeScript", "Tailwind CSS", "Gemini API"],
-        image: "/wayjetai-thumb.webp",
-        imageWidth: 1200,
-        imageHeight: 531,
-        loading: "lazy",
-        github: "https://github.com/dinhxuanhieu97/Wayjet-AI",
-        role: "Full-stack Developer",
-        problem: "Significant latency and semantic inaccuracy in real-time multilingual communication workflows.",
-        solution: "Integrated state-of-the-art LLMs with intelligent translation caching layers and an optimized state synchronization pipeline.",
-        result: "Fluid, real-time bilingual conversational experience spanning 12+ major global language pairs.",
-        metrics: "45% reduction in perceived translation latency while noticeably improving contextual semantic accuracy."
-      },
-      {
         title: "TalkBuddy - English Speaking for Expats & Travelers",
         short: "Real-world conversational English training platform for expatriates and overseas travelers.",
         description: "A specialized English learning and practice web ecosystem built for expats, travelers, and overseas workers. Features practical situational dialogues (airport customs, corporate workplace, daily life essentials), interactive pronunciation with AI voice synthesis (GCP Chirp3-HD), and categorized vocabulary workbooks.",
@@ -179,20 +163,20 @@ export const portfolioData = {
         metrics: "Achieved perfect 100/100 SEO audit scores across all primary landing pages."
       },
       {
-        title: "TechScoop",
-        short: "Tech editorial magazine and in-depth consumer electronics review hub.",
-        description: "Built a lightweight technology journalism hub featuring automated metadata generation, an uncluttered reading experience, and a fast publishing workflow for editorial staff.",
-        tags: ["PHP-WordPress", "HTML5/CSS3", "JavaScript", "jQuery", "MySQL", "REST API", "AJAX"],
-        image: "/techscoop.webp",
-        imageWidth: 1200,
-        imageHeight: 571,
-        loading: "lazy",
-        link: "https://techscoop.vn/",
-        role: "Back-End Developer",
-        problem: "Outdated editorial layout was difficult to manage on mobile devices and lacked structured review rating schemas.",
-        solution: "Developed a semantic, mobile-first theme integrated with custom schema rating fields for gadgets and tech hardware.",
-        result: "Modern, featherweight publishing system rendering seamlessly across desktop, tablet, and mobile browsers.",
-        metrics: "Drastically reduced publishing friction and article turnaround times for the editorial team."
+        title: "Thuan Phong Travel",
+        short: "Travel company website with service pages and online contact.",
+        description: "Corporate travel website built on WordPress with Elementor, designed from Figma with responsive layouts for desktop and mobile.",
+        tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
+        link: "https://thuanphongtravel.vn/",
+        role: "WordPress Developer"
+      },
+      {
+        title: "Liviyo Store",
+        short: "Online store website built on WordPress.",
+        description: "E-commerce style website on WordPress, implemented from a Figma design with responsive product and content layouts.",
+        tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
+        link: "https://liviyo.vn/",
+        role: "WordPress Developer"
       }
     ],
     mobileApps: [
@@ -243,8 +227,6 @@ export const portfolioData = {
       { name: "Anschool", url: "https://anschool.edu.vn/" },
       { name: "Vntt Foods", url: "https://vnttfoods.com.vn/" },
       { name: "IMS Portal", url: "https://ims.com.vn/" },
-      { name: "Thuan Phong Travel", url: "https://thuanphongtravel.vn/" },
-      { name: "Liviyo Store", url: "https://liviyo.vn/" },
       { name: "DongA Media", url: "https://donga.monamedia.net/" }
     ],
     button: "View All Projects on GitHub",
