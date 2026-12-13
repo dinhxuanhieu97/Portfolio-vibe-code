@@ -169,13 +169,13 @@ export default function Projects() {
                               {project.role}
                             </span>
                             <h3 
-                              className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug line-clamp-2 min-h-[3.25rem] md:min-h-[4.25rem] flex items-start"
+                              className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug line-clamp-2 min-h-[3.25rem] md:min-h-[4.25rem]"
                               title={project.title}
                             >
                               {project.title}
                             </h3>
                           </div>
-                          <div className="flex gap-2.5 shrink-0 pt-1">
+                          <div className="hidden sm:flex gap-2.5 shrink-0 pt-1">
                             {project.link && (
                               <a 
                                 href={project.link} 
@@ -223,13 +223,13 @@ export default function Projects() {
 
                         {/* Action Buttons: Live Website, App Store, GitHub & Case Study Details */}
                         <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap min-h-[3.25rem]">
-                          <div className="flex items-center gap-2.5 flex-wrap">
+                          <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
                             {project.link && (
                               <a
                                 href={project.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
+                                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
                               >
                                 <Globe size={14} />
                                 <span>VIEW WEBSITE</span>
@@ -242,7 +242,7 @@ export default function Projects() {
                                 href={project.appStore}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
                               >
                                 <Apple size={14} />
                                 <span>APP STORE</span>
@@ -255,7 +255,7 @@ export default function Projects() {
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
                                 <span>VIEW GITHUB</span>
@@ -267,7 +267,7 @@ export default function Projects() {
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 group ${
+                              className={`inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer sm:ml-auto shadow-sm active:scale-95 group ${
                                 expandedProjects[project.title]
                                   ? "bg-primary/15 text-primary border-primary/30 shadow-primary/10"
                                   : "bg-slate-100/90 dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-primary/15 text-slate-700 dark:text-text-muted hover:text-primary dark:hover:text-primary border-slate-300 dark:border-white/10 hover:border-primary/40 dark:hover:border-primary/40"
@@ -452,13 +452,13 @@ export default function Projects() {
                               {project.role}
                             </span>
                             <h3 
-                              className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug line-clamp-2 min-h-[3.25rem] md:min-h-[4.25rem] flex items-start"
+                              className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors font-heading leading-snug line-clamp-2 min-h-[3.25rem] md:min-h-[4.25rem]"
                               title={project.title}
                             >
                               {project.title}
                             </h3>
                           </div>
-                          <div className="flex gap-2.5 shrink-0 pt-1">
+                          <div className="hidden sm:flex gap-2.5 shrink-0 pt-1">
                             {project.link && (
                               <a 
                                 href={project.link} 
@@ -506,13 +506,13 @@ export default function Projects() {
 
                         {/* Action Buttons: Live Website, App Store, GitHub & Case Study Details */}
                         <div className="border-t border-white/5 pt-4 mb-4 flex items-center justify-between gap-3 flex-wrap min-h-[3.25rem]">
-                          <div className="flex items-center gap-2.5 flex-wrap">
+                          <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
                             {project.link && (
                               <a
                                 href={project.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
+                                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 hover:bg-primary-hover font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 shadow-md hover:shadow-primary/20 cursor-pointer"
                               >
                                 <Globe size={14} />
                                 <span>VIEW WEBSITE</span>
@@ -525,7 +525,7 @@ export default function Projects() {
                                 href={project.appStore}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
+                                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/90 dark:hover:bg-white/15 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer shadow-sm"
                               >
                                 <Apple size={14} />
                                 <span>APP STORE</span>
@@ -538,7 +538,7 @@ export default function Projects() {
                                 href={project.github}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
+                                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:text-primary dark:hover:text-primary font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 cursor-pointer"
                               >
                                 <Github size={14} />
                                 <span>VIEW GITHUB</span>
@@ -550,7 +550,7 @@ export default function Projects() {
                           {project.problem && (
                             <button
                               onClick={() => toggleExpand(project.title)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer ml-auto shadow-sm active:scale-95 group ${
+                              className={`inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl border text-xs font-bold font-heading uppercase tracking-wider transition-all duration-200 cursor-pointer sm:ml-auto shadow-sm active:scale-95 group ${
                                 expandedProjects[project.title]
                                   ? "bg-primary/15 text-primary border-primary/30 shadow-primary/10"
                                   : "bg-slate-100/90 dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-primary/15 text-slate-700 dark:text-text-muted hover:text-primary dark:hover:text-primary border-slate-300 dark:border-white/10 hover:border-primary/40 dark:hover:border-primary/40"
