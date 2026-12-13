@@ -60,7 +60,7 @@ export default function Projects() {
   return (
     <section id="projects" className="py-14 md:py-20 lg:py-28 px-6 relative bg-bg overflow-hidden">
       {/* Background patterns */}
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+      <div className="hidden md:block absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
       
       <div className="max-w-7xl mx-auto">
         <motion.div

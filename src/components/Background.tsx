@@ -9,6 +9,17 @@ export default function Background() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Phones (iOS Safari especially) struggle with a full-screen canvas
+    // redrawn every frame behind many layered elements: draw a single
+    // static frame there, and also when the user prefers reduced motion.
+    const isSmallOrTouch = window.matchMedia(
+      "(max-width: 767px), (hover: none)"
+    ).matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const animate = !isSmallOrTouch && !reduceMotion;
+
     let width = window.innerWidth;
     let height = window.innerHeight;
     canvas.width = width;
@@ -21,7 +32,7 @@ export default function Background() {
       vy: number;
       radius: number;
     }[] = [];
-    const numNodes = 80;
+    const numNodes = isSmallOrTouch ? 30 : 80;
 
     for (let i = 0; i < numNodes; i++) {
       nodes.push({
@@ -33,19 +44,10 @@ export default function Background() {
       });
     }
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
 
-    const draw = () => {
+    const render = () => {
       ctx.clearRect(0, 0, width, height);
-
-      // Update positions
-      nodes.forEach((node) => {
-        node.x += node.vx;
-        node.y += node.vy;
-
-        if (node.x < 0 || node.x > width) node.vx *= -1;
-        if (node.y < 0 || node.y > height) node.vy *= -1;
-      });
 
       // Draw connections
       ctx.lineWidth = 0.5;
@@ -66,30 +68,61 @@ export default function Background() {
       }
 
       // Draw nodes
+      ctx.fillStyle = "rgba(249, 115, 22, 0.4)";
       nodes.forEach((node) => {
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(249, 115, 22, 0.4)";
         ctx.fill();
       });
-
-      animationFrameId = requestAnimationFrame(draw);
     };
 
-    draw();
+    const step = () => {
+      nodes.forEach((node) => {
+        node.x += node.vx;
+        node.y += node.vy;
 
+        if (node.x < 0 || node.x > width) node.vx *= -1;
+        if (node.y < 0 || node.y > height) node.vy *= -1;
+      });
+      render();
+      animationFrameId = requestAnimationFrame(step);
+    };
+
+    const start = () => {
+      if (animate && !animationFrameId && !document.hidden) {
+        animationFrameId = requestAnimationFrame(step);
+      }
+    };
+    const stop = () => {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+    };
+
+    render();
+    start();
+
+    // Pause while the tab is in the background.
+    const handleVisibility = () => (document.hidden ? stop() : start());
+
+    // On iOS the address bar showing/hiding fires "resize" with only the
+    // height changing; resizing the canvas then clears it, so only react
+    // to real width changes.
     const handleResize = () => {
+      if (window.innerWidth === width) return;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width;
       canvas.height = height;
+      render();
     };
 
+    document.addEventListener("visibilitychange", handleVisibility);
     window.addEventListener("resize", handleResize);
 
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      stop();
     };
   }, []);
 

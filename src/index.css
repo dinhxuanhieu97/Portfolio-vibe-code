@@ -30,6 +30,7 @@
   --theme-text: #0f172a;
   --theme-text-muted: #64748b;
   --theme-glass-bg: rgba(255, 255, 255, 0.65);
+  --theme-glass-bg-solid: rgba(255, 255, 255, 0.94);
   --theme-glass-border: rgba(255, 255, 255, 0.4);
   --theme-glass-shadow: rgba(31, 38, 135, 0.07);
   --theme-glass-shine: rgba(255, 255, 255, 0.8);
@@ -45,6 +46,7 @@
   --theme-text: #f8fafc;
   --theme-text-muted: #94a3b8;
   --theme-glass-bg: rgba(18, 18, 24, 0.6);
+  --theme-glass-bg-solid: rgba(18, 18, 24, 0.94);
   --theme-glass-border: rgba(255, 255, 255, 0.05);
   --theme-glass-shadow: rgba(0, 0, 0, 0.2);
   --theme-glass-shine: rgba(255, 255, 255, 0.03);
@@ -192,4 +194,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .nn-node {
   animation: pulse-node 4s infinite ease-in-out;
+}
+
+/* Mobile / iOS Safari: live backdrop-filter blur on dozens of tall cards
+   (with an animated canvas behind them) exhausts GPU memory and can crash
+   or freeze the tab. Use an almost-opaque surface instead on small screens. */
+@media (max-width: 767px), (hover: none) {
+  .glass-panel,
+  .glass-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--theme-glass-bg-solid);
+  }
+  .glass-panel::before,
+  .glass-card::before {
+    display: none;
+  }
 }

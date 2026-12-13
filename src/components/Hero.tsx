@@ -67,8 +67,8 @@ export default function Hero() {
   return (
     <section id="home" className="relative pt-28 md:pt-36 lg:pt-48 overflow-hidden min-h-screen flex flex-col justify-between">
       {/* Background Glows */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 blur-[150px] rounded-full -z-10 animate-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-accent/5 blur-[150px] rounded-full -z-10 animate-pulse delay-1000"></div>
+      <div className="hidden md:block absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 blur-[150px] rounded-full -z-10 animate-pulse"></div>
+      <div className="hidden md:block absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-accent/5 blur-[150px] rounded-full -z-10 animate-pulse delay-1000"></div>
 
       <div className="px-6 w-full flex-1 flex flex-col justify-center">
         <div className="max-w-7xl w-full mx-auto text-center lg:text-left">
