@@ -163,18 +163,26 @@ export const portfolioData = {
         metrics: "Achieved perfect 100/100 SEO audit scores across all primary landing pages."
       },
       {
-        title: "Thuan Phong Travel",
-        short: "Travel company website with service pages and online contact.",
-        description: "Corporate travel website built on WordPress with Elementor, designed from Figma with responsive layouts for desktop and mobile.",
+        title: "Thuận Phong Travel – Travel Booking Website",
+        short: "Travel website for domestic and international tours and flight tickets.",
+        description: "Travel company website with tour listings, domestic and international trip pages, a flight ticket section, departure schedules and a news section, built on WordPress from a Figma design.",
         tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
+        image: "/thuanphong-thumb.webp",
+        imageWidth: 1200,
+        imageHeight: 608,
+        loading: "lazy",
         link: "https://thuanphongtravel.vn/",
         role: "WordPress Developer"
       },
       {
-        title: "Liviyo Store",
-        short: "Online store website built on WordPress.",
-        description: "E-commerce style website on WordPress, implemented from a Figma design with responsive product and content layouts.",
+        title: "Liviyo – Real Estate Brand Website",
+        short: "Real estate brand website for villa and townhouse projects.",
+        description: "Multi-page real estate website with sections for villas, townhouses, interior design and news, built on WordPress from a Figma design with responsive layouts.",
         tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
+        image: "/liviyo-thumb.webp",
+        imageWidth: 1200,
+        imageHeight: 608,
+        loading: "lazy",
         link: "https://liviyo.vn/",
         role: "WordPress Developer"
       }
