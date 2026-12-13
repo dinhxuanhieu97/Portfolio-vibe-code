@@ -98,6 +98,30 @@ export const portfolioData = {
         metrics: "Under 500ms audio generation turnaround across 100+ end-to-end practical scenario dialogues."
       },
       {
+        title: "Thuận Phong Travel – Travel Booking Website",
+        short: "Travel website for domestic and international tours and flight tickets.",
+        description: "Travel company website with tour listings, domestic and international trip pages, a flight ticket section, departure schedules and a news section, built on WordPress from a Figma design.",
+        tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
+        image: "/thuanphong-thumb.webp",
+        imageWidth: 1200,
+        imageHeight: 608,
+        loading: "lazy",
+        link: "https://thuanphongtravel.vn/",
+        role: "WordPress Developer"
+      },
+      {
+        title: "Liviyo – Real Estate Brand Website",
+        short: "Real estate brand website for villa and townhouse projects.",
+        description: "Multi-page real estate website with sections for villas, townhouses, interior design and news, built on WordPress from a Figma design with responsive layouts.",
+        tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
+        image: "/liviyo-thumb.webp",
+        imageWidth: 1200,
+        imageHeight: 608,
+        loading: "lazy",
+        link: "https://liviyo.vn/",
+        role: "WordPress Developer"
+      },
+      {
         title: "GameLaDe",
         short: "High-traffic gaming news and interactive player community portal on custom CMS.",
         description: "Architected and optimized a high-traffic gaming editorial portal, creating custom backend business logic, optimizing database queries, and integrating dedicated REST endpoints to handle severe traffic spikes.",
@@ -161,30 +185,6 @@ export const portfolioData = {
         solution: "Engineered a custom lightweight PHP application paired with clean jQuery UI and normalized relational database schemas.",
         result: "Intuitive dealership finder displaying regional retail locations with instant map coordinates.",
         metrics: "Achieved perfect 100/100 SEO audit scores across all primary landing pages."
-      },
-      {
-        title: "Thuận Phong Travel – Travel Booking Website",
-        short: "Travel website for domestic and international tours and flight tickets.",
-        description: "Travel company website with tour listings, domestic and international trip pages, a flight ticket section, departure schedules and a news section, built on WordPress from a Figma design.",
-        tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
-        image: "/thuanphong-thumb.webp",
-        imageWidth: 1200,
-        imageHeight: 608,
-        loading: "lazy",
-        link: "https://thuanphongtravel.vn/",
-        role: "WordPress Developer"
-      },
-      {
-        title: "Liviyo – Real Estate Brand Website",
-        short: "Real estate brand website for villa and townhouse projects.",
-        description: "Multi-page real estate website with sections for villas, townhouses, interior design and news, built on WordPress from a Figma design with responsive layouts.",
-        tags: ["WordPress", "Elementor", "Figma to Code", "Responsive"],
-        image: "/liviyo-thumb.webp",
-        imageWidth: 1200,
-        imageHeight: 608,
-        loading: "lazy",
-        link: "https://liviyo.vn/",
-        role: "WordPress Developer"
       }
     ],
     mobileApps: [
