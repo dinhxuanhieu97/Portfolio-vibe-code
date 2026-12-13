@@ -95,7 +95,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Form */}
-          <div className="lg:col-span-7 glass-panel border border-white/10 p-6 md:p-8 rounded-3xl shadow-2xl bg-surface/20 relative overflow-hidden">
+          <div className="lg:col-span-7 glass-panel border border-white/10 p-4 md:p-8 rounded-3xl shadow-2xl bg-surface/20 relative overflow-hidden">
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
             <div className="relative z-10">
               <h3 className="text-xl md:text-2xl font-bold mb-2">Send a Message</h3>

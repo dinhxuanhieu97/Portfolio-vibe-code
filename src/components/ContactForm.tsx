@@ -294,7 +294,7 @@ export default function ContactForm() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="py-8 md:p-8 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/10 shadow-xl shadow-slate-200/40 dark:shadow-none text-left space-y-6"
+      className="py-8 md:p-8 rounded-2xl glass-panel border-0 md:border border-slate-200/80 dark:border-white/10 shadow-xl shadow-slate-200/40 dark:shadow-none text-left space-y-6"
     >
       <motion.div variants={itemVariants}>
         <label className="block text-sm font-medium text-slate-700 dark:text-text-muted mb-2">Full Name *</label>
